@@ -101,7 +101,7 @@ function staffExtra(){
   if(tab!=='att')return h;
   h=S.pending.map(p=>`<div class="card"><b>${esc(p.full_name)}</b><span class="sub">${group(p.group_id)}</span><div class="row">${btn('Հաստատել','ok:'+p.id,'on')}${btn('Մերժել','deny:'+p.id,'red')}</div></div>`).join('')+h;
   if(S.me.role==='head')h+=`<div class="card"><label>Անդամ<input data-form="find" value="${esc(form.find)}"></label>${btn('Փնտրել','find')}`
-    +found.filter(f=>f.id!==S.me.id).map(f=>`<div class="row"><span>${esc(f.full_name)}</span>${btn(f.role==='team'?'✓ Թիմ':'Թիմ','role:'+f.id+':'+(f.role==='team'?'member':'team'),f.role==='team'?'on':'')}</div>`).join('')+'</div>';
+    +found.filter(f=>f.id!==S.me.id).map(f=>`<div class="row"><span>${esc(f.full_name)}</span>${btn(f.role==='team'?'✓ Թիմ':'Թիմ','role:'+f.id+':'+(f.role==='team'?'member':'team'),f.role==='team'?'on':'')}</div>`).join('')+'</div>'+`<div class="card">${btn('Ավելացնել սերունդ','addGroup')}</div>`;
   return h;
 }
 function popup(){
@@ -155,6 +155,7 @@ document.addEventListener('click',e=>{
   else if(a==='reject')return confirm('Մերժե՞լ կտրոնը')&&call('reject',{receipt_id:id});
   else if(a==='ok'||a==='deny')return call('approve',{member_id:id,ok:a==='ok'});
   else if(a==='role')return call('role',{member_id:id,role:y}).then(()=>call('find',{text:form.find}));
+  else if(a==='addGroup')return call('addGroup',{});
   else if(a==='find')return call('find',{text:form.find||''});
   else if(a==='addEvent'){
     const d=parseDate(form.date);
