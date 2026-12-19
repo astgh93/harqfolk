@@ -216,7 +216,7 @@ function evMine(e,my,pr,upcoming){
 function evPeople(e,js,open){
   const pr=e.price>0,reqs=js.filter(j=>j.cancel_req),nm=j=>j.members?.full_name||'';
   let h='';
-  if(reqs.length)h+=`<div class="card" style="background:#fff6e0"><b>Չեղարկման հայտեր (${reqs.length})</b>`+reqs.map(j=>`<div class="row"><span>${esc(nm(j))}</span>${btn('Ընդունել','ac:'+j.id+':1','on')}${btn('Մերժել','ac:'+j.id+':0','red')}</div>`).join('')+'</div>';
+  if(reqs.length)h+=`<div class="card" style="background:#fff6e0"><b>Չեղարկման հայտեր (${reqs.length})</b>`+reqs.map(j=>`<div class="row"><span>${esc(nm(j))}</span>${btn('Ընդունել','ac:'+j.event_id+':'+j.member_id+':1','on')}${btn('Մերժել','ac:'+j.event_id+':'+j.member_id+':0','red')}</div>`).join('')+'</div>';
   if(open)h+=pr?nameList('Վճարել են',js.filter(j=>j.receipt_id).map(nm))+nameList('Չեն վճարել',js.filter(j=>!j.receipt_id).map(nm)):nameList('Գրանցվածներ',js.map(nm));
   return h;
 }
@@ -538,7 +538,7 @@ document.addEventListener('click',e=>{
   else if(a==='join')return send('join',{event_id:id},'ev'+id);
   else if(a==='payev')return send('payEvent',{event_id:id},'ev'+id);
   else if(a==='creq')return confirm('Ուղարկե՞լ չեղարկման հայտ')&&call('cancelReq',{event_id:id});
-  else if(a==='ac')return call('answerCancel',{join_id:id,ok:y==='1'});
+  else if(a==='ac'){const [mb,ok]=y.split(':');return call('answerCancel',{event_id:id,member_id:+mb,ok:ok==='1'})}
   else if(a==='order'){const p=S.products.find(k=>k.id===id),l=(p.sizes||'').split(',').filter(Boolean);return send('order',{product_id:id,size:sizes[id]||l[0]||''},'p'+id)}
   else if(a==='reject')return confirm('Մերժե՞լ կտրոնը')&&call('reject',{receipt_id:id});
   else if(a==='ok'||a==='deny')return call('approve',{member_id:id,ok:a==='ok'});
