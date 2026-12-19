@@ -2,21 +2,27 @@
 <html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harqfolk</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f8f3;color:#163222;font:15px system-ui,sans-serif;padding-bottom:76px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1f6b45;color:#fff;font-size:20px;font-weight:700}
+:root{--g:#3b9b68;--gl:#d3f0dd;--bd:#a9d8bb;--tx:#1d3a2a;--mu:#55775f}
+*{box-sizing:border-box}body{margin:0;background:#f3fbf6;color:var(--tx);font:15px system-ui,sans-serif;padding-bottom:76px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#c9ecd5;color:#1d4a32;font-size:20px;font-weight:700}
 main,.col{display:flex;flex-direction:column;gap:12px}main{padding:16px}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
-.card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.sub{color:#4d6a57;font-size:13px}
-button{font:inherit;font-weight:700;min-height:48px;padding:0 12px;border:2px solid #1f6b45;border-radius:12px;background:#fff;color:#1f6b45}
-button.on{background:#1f6b45;color:#fff}button.red{border-color:#9b1c1c;color:#9b1c1c}button.red.on{background:#9b1c1c;color:#fff}
-button:disabled{background:#dfe6e1;border-color:#dfe6e1;color:#4d5a52}
-header button{min-height:40px;font-size:13px;border-color:#fff;background:transparent;color:#fff}
-input,select{font:inherit;width:100%;min-height:44px;border:1px solid #7fb093;border-radius:10px;padding:8px;background:#fff;color:#163222}
+.card{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}.sub{color:var(--mu);font-size:13px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 12px;border:2px solid var(--g);border-radius:12px;background:#fff;color:var(--g)}
+button.on{background:var(--g);color:#fff}button.red{border-color:#c0392b;color:#c0392b}button.red.on{background:#c0392b;color:#fff}
+button:disabled{background:#e6eee9;border-color:#e6eee9;color:#6b7d72}
+header button{min-height:40px;font-size:13px;border-color:#1d4a32;background:transparent;color:#1d4a32}
+input,select{font:inherit;width:100%;min-height:44px;border:1px solid var(--bd);border-radius:10px;padding:8px;background:#fff;color:var(--tx)}
 label{display:flex;flex-direction:column;gap:4px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #cfe3d5}
-nav button{flex:1;border:0;border-radius:0;min-height:64px;font-size:13px;color:#163222}nav button.on{background:#d5ecdc}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.cal button{padding:0;min-height:42px;border-color:transparent;color:#163222;font-weight:400}
-.cal button.ev{background:#1f6b45;color:#fff;font-weight:700}.cal button.sel{border-color:#e0a100}
-#pop{position:fixed;inset:0;background:rgba(12,35,22,.6);display:flex;align-items:center;padding:20px}#pop:empty{display:none}#pop .card{width:100%}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--bd)}
+nav button{flex:1;border:0;border-radius:0;min-height:64px;font-size:13px;color:var(--tx);background:#fff}nav button.on{background:var(--gl);color:var(--tx)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal button{padding:2px 0;min-height:54px;border:1px solid transparent;border-radius:10px;background:none;color:var(--tx);font-weight:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+.cal button:disabled{background:none;border-color:transparent;color:#9db3a5}
+.cal button.cls,.cal button.ev{background:var(--gl);border-color:var(--bd);font-weight:700}
+.cal button.yes{background:var(--g);color:#fff;border-color:var(--g)}.cal button.no{background:#fde8e8;border-color:#c0392b;color:#9b1c1c}
+.cal button.sel{outline:3px solid #e0a100}.cal small{font-size:10px;font-weight:400}.cal .ic{font-size:20px}
+#pop{position:fixed;left:12px;right:12px;top:12px;z-index:5}#pop:empty{display:none}#pop .card{box-shadow:0 8px 28px rgba(0,0,0,.28);border:2px solid var(--g)}
+button.nv{flex:0 0 56px}img.pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--gl)}
 </style></head><body>
 <header><span id="title">Harqfolk</span><span id="swap"></span></header>
 <main id="main"></main><div id="pop"></div><nav id="nav"></nav>
@@ -26,13 +32,16 @@ const tg=window.Telegram&&Telegram.WebApp;tg?.ready();tg?.expand();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MONTHS=['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայիս','Հունիս','Հուլիս','Օգոստոս','Սեպտեմբեր','Հոկտեմբեր','Նոյեմբեր','Դեկտեմբեր'];
-const NAMES={att:'Ներկա-բացակա',ev:'Միջոցառումներ',shop:'Խանութ'},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
-let S,tab='att',staff=false,day=null,monthPop=true,dayPop=true,busy=false,found=[];
-const files={},sizes={},form={};
+const NAMES={att:'Ներկայություն',ev:'Միջոցառումներ',shop:'Խանութ'},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
+const ICONS=[['🥾','Արշավ'],['🎤','Համերգ'],['💃','Պարուսուցում'],['🎭','Ներկայացում'],['🏆','Մրցույթ'],['🎉','Տոն'],['🚌','Ուղևորություն'],['🍽','Հավաք']];
+let S,tab='att',staff=false,seeded=false,day=null,cur=null,evm=null,info=null,monthPop=true,dayPop=true,busy=false,found=[];
+const files={},sizes={},form={},shown={};
 const dmy=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
 const local=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Yerevan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
 const weekday=d=>['Կիր','Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ'][new Date(d+'T12:00:00Z').getUTCDay()];
 const group=id=>S.groups.find(g=>g.id===id)?.name||'';
+const addM=(m,k)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5,7)-1+k,1)).toISOString().slice(0,10);
+const mname=m=>MONTHS[+m.slice(5,7)-1]+' '+m.slice(0,4);
 
 async function call(action,data){
   if(busy)return;busy=true;document.body.style.opacity=.6;
@@ -40,61 +49,105 @@ async function call(action,data){
     const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,initData:tg?.initData||'',...data})});
     const j=await r.json();
     if(!r.ok)throw new Error(j.error||j.message||'Սխալ');
-    if(j.found)found=j.found;else S=j;
+    if(j.found)found=j.found;else if(j.info)info=j.info;else S=j;
     return true;
   }catch(e){alert(e.message)}
   finally{busy=false;document.body.style.opacity=1;render()}
 }
 
-function pack(file){
+function pack(file,max){
   return new Promise((ok,no)=>{
     const read=(blob,type)=>{const r=new FileReader();r.onload=()=>ok({data:r.result.split(',')[1],type});r.onerror=no;r.readAsDataURL(blob)};
     if(file.type==='application/pdf')return read(file,file.type);
     const img=new Image();
-    img.onload=()=>{const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
-      c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>read(b,'image/jpeg'),'image/jpeg',.75);URL.revokeObjectURL(img.src)};
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>read(b,'image/jpeg'),'image/jpeg',.78);URL.revokeObjectURL(img.src)};
     img.onerror=()=>no(new Error('Կցեք նկար կամ PDF'));
     img.src=URL.createObjectURL(file);
   });
 }
 async function send(action,data,key){
-  try{if(key&&files[key])data.file=await pack(files[key])}catch(e){return alert(e.message)}
-  if(await call(action,data)&&key){delete files[key];render()}
+  try{if(key&&files[key])data.file=await pack(files[key],key==='pimg'?900:1400)}catch(e){return alert(e.message)}
+  const ok=await call(action,data);
+  if(ok&&key){delete files[key];render()}
+  return ok;
 }
 
 const fileBox=(key,label)=>`<label>${label}<input type="file" accept="image/*,application/pdf" data-file="${key}">${files[key]?`<span class="sub">✓ ${esc(files[key].name)}</span>`:''}</label>`;
 const btn=(text,act,cls='',off=false)=>`<button class="${cls}" data-act="${act}" ${off?'disabled':''}>${text}</button>`;
-const paid=()=>!!S.monthStatus?.receipt_id;
+const ms=m=>S.months.find(x=>x.month===m);
+const paid=m=>!!ms(m)?.receipt_id;
 const mine=id=>S.attendance.find(a=>a.class_id===id)?.present;
-const title=c=>`${weekday(c.class_date)}, ${dmy(c.class_date)}`;
-const choose=c=>{const v=mine(c.id),past=c.class_date<S.today;return `<div class="row">${btn('Ներկա','yes:'+c.id,v===true?'on':'',past||!paid())}${btn('Բացակա','no:'+c.id,'red '+(v===false?'on':''),past)}</div>`};
+const timeOf=c=>c.class_time?c.class_time.slice(0,5):'';
+const clsTitle=c=>`${weekday(c.class_date)}, ${dmy(c.class_date)}${timeOf(c)?', '+timeOf(c):''}`;
+const monthOfClass=c=>c.class_date.slice(0,7)+'-01';
+
+function grid(m,cell){
+  const y=+m.slice(0,4),mo=+m.slice(5,7),first=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
+  let h=['Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ','Կիր'].map(w=>`<span class="sub">${w}</span>`).join('')+'<span></span>'.repeat(first);
+  for(let d=1;d<=n;d++)h+=cell(m.slice(0,8)+String(d).padStart(2,'0'),d);
+  return `<div class="cal">${h}</div>`;
+}
+
+function dayCard(c){
+  const past=c.class_date<S.today,m=monthOfClass(c);
+  let h=`<div class="card" style="background:#eaf8ef"><div class="row"><b>${clsTitle(c)}</b><span class="sub" style="text-align:right">Ներկա ${c.yes} · Բացակա ${c.no}</span></div>`;
+  if(staff){
+    h+=`<div class="row"><input type="time" data-form="ctime" value="${esc(form.ctime!==undefined?form.ctime:timeOf(c))}">${btn('Պահպանել ժամը','setTime:'+c.id,'on')}</div>${btn('Ցուցակ','info:'+c.id)}`;
+    if(info&&info.class_id===c.id)h+=`<b>Ներկա (${info.yes.length})</b><span class="sub">${info.yes.map(esc).join(', ')}</span><b>Բացակա (${info.no.length})</b><span class="sub">${info.no.map(esc).join(', ')}</span>`;
+  }else{
+    const v=mine(c.id);
+    h+=`<div class="row">${btn('Ներկա','yes:'+c.id,v===true?'on':'',past||(!paid(m)&&!files['m'+m]))}${btn('Բացակա','no:'+c.id,'red '+(v===false?'on':''),past)}</div>`;
+    if(!paid(m)&&!past)h+=fileBox('m'+m,'Վճարման կտրոն՝ '+S.fee+' ֏');
+  }
+  return h+'</div>';
+}
 
 function attView(){
-  if(staff)return S.classes.map(c=>`<div class="card"><b>${title(c)}</b><span class="sub">Ներկա ${c.yes} · Բացակա ${c.no}</span></div>`).join('');
-  return (paid()?'':`<div class="card">${fileBox('month','Վճարման կտրոն՝ '+S.fee+' ֏')}${btn('Ուղարկել','pay','on',!files.month)}</div>`)
-   +S.classes.map(c=>`<div class="card"><div class="row"><b>${title(c)}</b><span class="sub">Ներկա ${c.yes} · Բացակա ${c.no}</span></div>${choose(c)}</div>`).join('');
+  return [0,1,2,3,4,5].map(i=>addM(S.month,i)).map(m=>{
+    const list=S.classes.filter(c=>monthOfClass(c)===m),tot=list.reduce((a,c)=>[a[0]+c.yes,a[1]+c.no],[0,0]);
+    let h=`<div class="card"><div class="row"><b>${mname(m)}</b><span class="sub" style="text-align:right">${staff?`Ներկա ${tot[0]} · Բացակա ${tot[1]}`:paid(m)?'✓ Վճարված է':''}</span></div>`;
+    if(!staff&&!paid(m))h+=fileBox('m'+m,'Վճարման կտրոն՝ '+S.fee+' ֏')+btn('Վճարել','pay:'+m,'on',!files['m'+m]);
+    h+=grid(m,(iso,d)=>{
+      const c=list.find(x=>x.class_date===iso);if(!c)return `<button disabled>${d}</button>`;
+      const v=staff?undefined:mine(c.id);
+      return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===c.id?'sel':''}" data-act="cls:${c.id}">${d}<small>${timeOf(c)}</small></button>`});
+    const c=list.find(x=>x.id===cur);if(c)h+=dayCard(c);
+    return h+'</div>';
+  }).join('');
 }
+
 function evView(){
-  const y=+S.month.slice(0,4),m=+S.month.slice(5,7),first=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,m,0)).getUTCDate();
-  const dates=S.events.map(e=>local(e.starts_at).slice(0,10));
-  let cells=['Երկ','Երք','Չրք','Հնգ','Ուրբ','Շբթ','Կիր'].map(w=>`<span class="sub">${w}</span>`).join('')+'<span></span>'.repeat(first);
-  for(let d=1;d<=n;d++){const iso=S.month.slice(0,8)+String(d).padStart(2,'0'),has=dates.includes(iso);
-    cells+=`<button class="${has?'ev':''} ${day===iso?'sel':''}" data-act="day:${iso}" ${has?'':'disabled style="background:none;border-color:transparent"'}>${d}</button>`}
+  const m=evm||S.month,dated=iso=>S.events.filter(e=>local(e.starts_at).slice(0,10)===iso);
   const add=staff?`<div class="card"><label>Անվանում<input data-form="title" value="${esc(form.title)}"></label>
+    <label>Պատկերակ<select data-form="icon">${ICONS.map(([i,n])=>`<option value="${i}" ${(form.icon||'🎉')===i?'selected':''}>${i} ${n}</option>`).join('')}</select></label>
     <label>Ամսաթիվ<span class="row"><input data-form="date" inputmode="numeric" value="${esc(form.date)}"><input type="date" id="pick" tabindex="-1" style="flex:0 0 1px;opacity:0;padding:0;border:0"><button data-act="cal" aria-label="Օրացույց" style="flex:0 0 52px">📅</button></span></label>
     <label>Ժամ<input type="time" data-form="time" value="${esc(form.time)}"></label><label>Վայր<input data-form="place" value="${esc(form.place)}"></label>
     <label>Մանրամասն<input data-form="about" value="${esc(form.about)}"></label><label>Գումար<input data-form="price" inputmode="numeric" value="${esc(form.price)}"></label>${btn('Ավելացնել','addEvent','on')}</div>`:'';
-  return `<div class="card"><b style="text-align:center">${MONTHS[m-1]} ${y}</b><div class="cal">${cells}</div></div>`+add
-   +S.events.filter(e=>!day||local(e.starts_at).slice(0,10)===day).map(e=>{const t=local(e.starts_at),done=S.joins.some(j=>j.event_id===e.id),k='ev'+e.id;
-     return `<div class="card"><b>${esc(e.title)}</b><span class="sub">${dmy(t)}, ${t.slice(-5)} · ${esc(e.place)}</span><span>${esc(e.about)}</span><span>Վճար՝ <b>${e.price} ֏</b></span>`
-      +(staff?'':done?btn('✓ Մասնակցում եք','x','on',true):fileBox(k,'Վճարման կտրոն')+btn('Մասնակցում եմ','join:'+e.id,'on',!files[k]))+'</div>'}).join('');
+  return `<div class="card"><div class="row">${btn('‹','evm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','evm:1','nv',m>=addM(S.month,5))}</div>`
+   +grid(m,(iso,d)=>{const e=dated(iso);return e.length?`<button class="ev ${day===iso?'sel':''}" data-act="day:${iso}"><small>${d}</small><span class="ic">${e.slice(0,2).map(x=>x.icon||'🎉').join('')}</span></button>`:`<button disabled>${d}</button>`})+'</div>'+add
+   +S.events.filter(e=>!day||local(e.starts_at).slice(0,10)===day).map(e=>{const t=local(e.starts_at),done=S.joins.some(j=>j.event_id===e.id),k='ev'+e.id,js=staff?S.joinsAll.filter(j=>j.event_id===e.id):[];
+     return `<div class="card"><b>${e.icon||'🎉'} ${esc(e.title)}</b><span class="sub">${dmy(t)}, ${t.slice(-5)} · ${esc(e.place)}</span><span>${esc(e.about)}</span><span>Վճար՝ <b>${e.price} ֏</b></span>`
+      +(staff?`<div class="row"><b>Մասնակիցներ՝ ${js.length}</b>${btn('Ցուցակ','show:'+k)}</div>`+(shown[k]?`<span class="sub">${js.map(j=>esc(j.members.full_name)).join(', ')}</span>`:'')
+        :done?btn('✓ Մասնակցում եք','x','on',true):fileBox(k,'Վճարման կտրոն')+btn('Մասնակցում եմ','join:'+e.id,'on',!files[k]))+'</div>'}).join('');
 }
+
 function shopView(){
-  return S.products.map(p=>{const k='p'+p.id,size=sizes[p.id]||'M',got=S.orders.filter(o=>o.product_id===p.id);
-    return `<div class="card"><div class="row"><b>${esc(p.name)}</b><b style="text-align:right">${p.price} ֏</b></div>`+(staff?'':
+  let h='';
+  if(staff){
+    const all=S.ordersAll,sum=all.reduce((a,o)=>a+(S.products.find(p=>p.id===o.product_id)?.price||0),0);
+    h+=`<div class="card"><div class="row"><b>Պատվերներ՝ ${all.length}</b><b style="text-align:right">${sum} ֏</b></div></div>`
+     +`<div class="card"><label>Անվանում<input data-form="pname" value="${esc(form.pname)}"></label><label>Գին<input data-form="pprice" inputmode="numeric" value="${esc(form.pprice)}"></label>${fileBox('pimg','Նկար')}${btn('Ավելացնել ապրանք','addProd','on')}</div>`;
+  }
+  return h+S.products.map(p=>{
+    const k='p'+p.id,size=sizes[p.id]||'M',got=S.orders.filter(o=>o.product_id===p.id),os=staff?S.ordersAll.filter(o=>o.product_id===p.id):[];
+    return `<div class="card">${p.image_url?`<img class="pic" src="${esc(p.image_url)}" alt="">`:''}<div class="row"><b>${esc(p.name)}</b><b style="text-align:right">${p.price} ֏</b></div>`+(staff?
+    `<div class="row"><b>Պատվերներ՝ ${os.length}</b><span style="text-align:right">${os.length*p.price} ֏</span></div><span class="sub">${['S','M','L','XL'].map(s=>s+' '+os.filter(o=>o.size===s).length).join(' · ')}</span>`
+    +`<div class="row">${btn('Ցուցակ','show:'+k)}${btn('Հեռացնել','delProd:'+p.id,'red')}</div>`+(shown[k]?`<span class="sub">${os.map(o=>esc(o.members.full_name)+' ('+o.size+')').join(', ')}</span>`:''):
     `<div class="row">${['S','M','L','XL'].map(s=>btn(s,`size:${p.id}:${s}`,size===s?'on':'')).join('')}</div>${fileBox(k,'Վճարման կտրոն')}${btn('Պատվիրել','order:'+p.id,'on',!files[k])}`
     +got.map(o=>`<span class="sub">✓ Պատվիրված է՝ ${o.size}</span>`).join(''))+'</div>'}).join('');
 }
+
 function staffExtra(){
   const kind={att:'month',ev:'event',shop:'order'}[tab];
   let h=S.receipts.filter(r=>r.kind===kind).map(r=>`<div class="card"><b>${esc(r.members?.full_name)}</b><span class="sub">${group(r.members?.group_id)} · ${KIND[r.kind]} · ${dmy(local(r.created_at))}</span><div class="row">${btn('Կտրոնը','open:'+r.id)}${btn('Մերժել','reject:'+r.id,'red')}</div></div>`).join('');
@@ -104,25 +157,27 @@ function staffExtra(){
     +found.filter(f=>f.id!==S.me.id).map(f=>`<div class="row"><span>${esc(f.full_name)}</span>${btn(f.role==='team'?'✓ Թիմ':'Թիմ','role:'+f.id+':'+(f.role==='team'?'member':'team'),f.role==='team'?'on':'')}</div>`).join('')+'</div>'+`<div class="card">${btn('Ավելացնել սերունդ','addGroup')}</div>`;
   return h;
 }
+
 function popup(){
   if(staff||!S.classes)return '';
   const head=(t,x)=>`<div class="row"><b style="font-size:20px">${t}</b><button data-act="${x}" aria-label="Փակել" style="flex:0 0 48px;border:0">×</button></div>`;
-  const box=paid()?'':fileBox('month','Վճարման կտրոն՝ '+S.fee+' ֏');
-  if(monthPop&&!S.monthStatus)return `<div class="card">${head(MONTHS[+S.month.slice(5,7)-1]+' ամիս','close:m')}${box}<div class="row">${btn('Ներկա','month:1','on',!paid()&&!files.month)}${btn('Բացակա','month:0','red')}</div></div>`;
+  const m=S.month;
+  if(monthPop&&!ms(m))return `<div class="card">${head(MONTHS[+m.slice(5,7)-1]+' ամիս','close:m')}${fileBox('m'+m,'Վճարման կտրոն՝ '+S.fee+' ֏')}<div class="row">${btn('Ներկա','month:1','on',!files['m'+m])}${btn('Բացակա','month:0','red')}</div></div>`;
   const next=S.classes.find(c=>c.class_date>=S.today&&(new Date(c.class_date)-new Date(S.today))/864e5<=2&&mine(c.id)===undefined);
-  if(dayPop&&next)return `<div class="card">${head(title(next),'close:d')}${box}<div class="row">${btn('Ներկա','yes:'+next.id,'on',!paid()&&!files.month)}${btn('Բացակա','no:'+next.id,'red')}</div></div>`;
+  if(dayPop&&next){const nm=monthOfClass(next);
+    return `<div class="card">${head(clsTitle(next),'close:d')}${paid(nm)?'':fileBox('m'+nm,'Վճարման կտրոն՝ '+S.fee+' ֏')}<div class="row">${btn('Ներկա','yes:'+next.id,'on',!paid(nm)&&!files['m'+nm])}${btn('Բացակա','no:'+next.id,'red')}</div></div>`}
   return '';
 }
 
 function render(){
   $('swap').innerHTML=$('nav').innerHTML=$('pop').innerHTML='';
   if(!S){$('main').innerHTML=btn('Կրկնել','reload');return}
-  if(!S.me){$('main').innerHTML=`<div class="card"><label>Անուն Ազգանուն<input data-form="name" value="${esc(form.name)}"></label><label>Ենթախումբ<select data-form="group"><option value=""></option>${S.groups.map(g=>`<option value="${g.id}" ${form.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${btn('Գրանցվել','register','on')}</div>`;return}
+  if(!S.me){$('main').innerHTML=`<div class="card"><label>Անուն Ազգանուն<input data-form="name" value="${esc(form.name)}"></label><label>Սերունդ<select data-form="group"><option value=""></option>${S.groups.map(g=>`<option value="${g.id}" ${form.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${btn('Գրանցվել','register','on')}</div>`;return}
   if(!S.me.approved){$('main').innerHTML=`<div class="card"><b>${esc(S.me.full_name)}</b><span>Սպասում է հաստատման</span>${btn('Թարմացնել','reload')}</div>`;return}
-  if(S.me.role==='member')staff=false;else $('swap').innerHTML=btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap');
+  if(S.me.role==='member')staff=false;else{if(!seeded){seeded=true;staff=true}$('swap').innerHTML=btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap')}
   $('title').textContent=NAMES[tab];
   $('main').innerHTML=(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView}[tab]()+(staff&&tab!=='att'?staffExtra():'');
-  $('nav').innerHTML=Object.entries(NAMES).map(([k,v])=>btn(v,'tab:'+k,tab===k?'on':'')).join('').replace(/class="on"/g,'class="on" style="background:#d5ecdc;color:#163222"');
+  $('nav').innerHTML=Object.entries(NAMES).map(([k,v])=>btn(v,'tab:'+k,tab===k?'on':'')).join('');
   $('pop').innerHTML=popup();
 }
 
@@ -137,19 +192,24 @@ function parseDate(s){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const [a,x,y]=b.dataset.act.split(':'),id=+x;
-  if(a==='tab'){tab=x;day=null}
-  else if(a==='swap')staff=!staff;
+  if(a==='tab'){tab=x;day=null;cur=null;info=null}
+  else if(a==='swap'){staff=!staff;cur=null;info=null}
   else if(a==='day')day=day===x?null:x;
+  else if(a==='cls'){cur=cur===id?null:id;delete form.ctime;info=null}
+  else if(a==='evm')evm=addM(evm||S.month,id);
+  else if(a==='show')shown[x]=!shown[x];
   else if(a==='size')sizes[id]=y;
   else if(a==='close'){x==='m'?monthPop=false:dayPop=false}
   else if(a==='cal'){const p=$('pick');p.onchange=()=>{form.date=dmy(p.value);render()};try{p.showPicker()}catch{p.click()}return}
   else if(a==='open'){const u=S.receipts.find(r=>r.id===id).url;tg?.openLink?tg.openLink(u):window.open(u);return}
   else if(a==='reload')return call('state');
   else if(a==='register')return call('register',{full_name:form.name,group_id:+form.group||null});
-  else if(a==='month')return send('month',{present:x==='1'},x==='1'?'month':null);
-  else if(a==='pay')return send('month',{present:true},'month');
+  else if(a==='month')return send('month',{month:S.month,present:x==='1'},x==='1'?'m'+S.month:null);
+  else if(a==='pay')return send('month',{month:x,present:true},'m'+x);
   else if(a==='yes'||a==='no'){
-    return (async()=>{if(a==='yes'&&!paid()){await send('month',{present:true},'month');if(!paid())return}await call('attend',{class_id:id,present:a==='yes'})})()}
+    return (async()=>{const c=S.classes.find(k=>k.id===id),m=monthOfClass(c);
+      if(a==='yes'&&!paid(m)){await send('month',{month:m,present:true},'m'+m);if(!paid(m))return}
+      await call('attend',{class_id:id,present:a==='yes'})})()}
   else if(a==='join')return send('join',{event_id:id},'ev'+id);
   else if(a==='order')return send('order',{product_id:id,size:sizes[id]||'M'},'p'+id);
   else if(a==='reject')return confirm('Մերժե՞լ կտրոնը')&&call('reject',{receipt_id:id});
@@ -157,10 +217,16 @@ document.addEventListener('click',e=>{
   else if(a==='role')return call('role',{member_id:id,role:y}).then(()=>call('find',{text:form.find}));
   else if(a==='addGroup')return call('addGroup',{});
   else if(a==='find')return call('find',{text:form.find||''});
+  else if(a==='setTime'){const c=S.classes.find(k=>k.id===id);return call('setTime',{class_id:id,time:form.ctime!==undefined?form.ctime:timeOf(c)}).then(()=>delete form.ctime)}
+  else if(a==='info')return call('classInfo',{class_id:id});
+  else if(a==='delProd')return confirm('Հեռացնե՞լ ապրանքը')&&call('delProduct',{product_id:id});
+  else if(a==='addProd'){
+    if(!form.pname||!form.pprice||!files.pimg)return alert('Լրացրեք անունը, գինը և կցեք նկար');
+    return send('addProduct',{name:form.pname,price:+form.pprice},'pimg').then(ok=>{if(ok){delete form.pname;delete form.pprice;render()}})}
   else if(a==='addEvent'){
     const d=parseDate(form.date);
     if(!form.title||!d||!form.time)return alert('Լրացրեք անվանումը, ամսաթիվը և ժամը');
-    return call('addEvent',{title:form.title,starts_at:`${d}T${form.time}:00+04:00`,place:form.place||'',about:form.about||'',price:+form.price||0}).then(()=>{['title','date','time','place','about','price'].forEach(k=>delete form[k]);render()});
+    return call('addEvent',{title:form.title,icon:form.icon||'🎉',starts_at:`${d}T${form.time}:00+04:00`,place:form.place||'',about:form.about||'',price:+form.price||0}).then(()=>{['title','icon','date','time','place','about','price'].forEach(k=>delete form[k]);render()});
   }
   render();
 });
