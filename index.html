@@ -81,7 +81,7 @@ async function call(action,data){
   try{
     const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,initData:tg?.initData||'',...data})});
     const j=await r.json();
-    if(!r.ok)throw new Error(j.error||j.message||'Սխալ');
+    if(!r.ok)throw new Error((j.error||j.message||'Սխալ')+(j.detail?' ['+j.detail+']':''));
     if(j.found)found=j.found;else if(j.info)info=j.info;else if(j.members)memList=j.members;else if(j.chat||j.rooms){}else S=j;
     return true;
   }catch(e){alert(e.message)}
@@ -202,6 +202,8 @@ function evView(){
 
 /* ---------- Խանութ ---------- */
 const price=id=>S.products.find(p=>p.id===id)?.price||0;
+const PRE=['XS','S','M','L','XL','XXL','3XL'];
+const szSel=()=>(form.psizes||'').split(',').filter(Boolean);
 function shopView(){
   let h='';
   if(staff){
@@ -209,7 +211,7 @@ function shopView(){
     h+=`<div class="card"><div class="row"><b>Պատվերներ՝ ${all.length}</b><b style="text-align:right">${all.reduce((a,o)=>a+price(o.product_id),0)} ֏</b></div>`
       +S.products.map(p=>{const k='p'+p.id,os=all.filter(o=>o.product_id===p.id);
         return btn(`${esc(p.name||'—')} — ${os.length} — ${os.length*p.price} ֏ ${shown[k]?'▴':'▾'}`,'show:'+k,'tot')+(shown[k]?`<span class="sub">${os.map(o=>esc(o.members.full_name)+(o.size?' ('+esc(o.size)+')':'')).join(', ')||'—'}</span>`:'')}).join('')+'</div>'
-     +`<div class="card"><label>Անվանում<input data-form="pname" value="${esc(form.pname)}"></label><label>Չափսեր<input data-form="psizes" value="${esc(form.psizes)}"></label><label>Նկարագրություն<textarea data-form="pdescr">${esc(form.pdescr)}</textarea></label><label>Գին<input data-form="pprice" inputmode="numeric" value="${esc(form.pprice)}"></label>${fileBox('pimg','Նկար')}${btn('Ավելացնել ապրանք','addProd','on')}</div>`;
+     +`<div class="card"><label>Անվանում<input data-form="pname" value="${esc(form.pname)}"></label><div class="col"><b>Չափսեր</b><div class="chips">${[...new Set([...PRE,...szSel()])].map(z=>btn(esc(z),'psz:'+z,szSel().includes(z)?'on':'')).join('')}</div><div class="row"><input data-form="psizenew" value="${esc(form.psizenew)}">${btn('+','pszadd','nv')}</div></div><label>Նկարագրություն<textarea data-form="pdescr">${esc(form.pdescr)}</textarea></label><label>Գին<input data-form="pprice" inputmode="numeric" value="${esc(form.pprice)}"></label>${fileBox('pimg','Նկար')}${btn('Ավելացնել ապրանք','addProd','on')}</div>`;
   }
   return h+S.products.map(p=>{
     const k='p'+p.id,list=(p.sizes||'').split(',').filter(Boolean),size=sizes[p.id]||list[0]||'',got=S.orders.filter(o=>o.product_id===p.id);
@@ -461,6 +463,8 @@ document.addEventListener('click',e=>{
   if(chatAct(a,id,b))return;
   if(a==='tab'){tab=x;settings=false;day=null;cur=null;info=null;if(x==='chat')loadRooms()}
   else if(a==='ct'){chatTab=x;if(x==='mem'&&!memList)return call('members');if(x==='chat')loadRooms()}
+  else if(a==='psz'){const l=szSel(),i=l.indexOf(x);if(i<0)l.push(x);else l.splice(i,1);form.psizes=l.join(',')}
+  else if(a==='pszadd'){const v=String(form.psizenew||'').replace(/[,:]/g,' ').trim();if(v){const l=szSel();if(!l.includes(v))l.push(v);form.psizes=l.join(',')}form.psizenew=''}
   else if(a==='sd'){sdi+=+x;info=null}
   else if(a==='annadd')annAdd=true;
   else if(a==='postAnn'){if(!form.a_text)return alert('Գրեք հայտարարությունը');return call('postAnn',{text:form.a_text,audience:fv('a_','aud')}).then(()=>{delete form.a_text;delete form.a_aud;annAdd=false;render()})}
