@@ -155,7 +155,7 @@ function attView(){
    +grid(m,(iso,d)=>{
       const cs=list.filter(x=>x.class_date===iso);if(!cs.length)return `<button disabled>${d}</button>`;
       const v=staff?undefined:mine(cs[0].id);
-      return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}<small>${staff?cs.length+' պար.':timeOf(cs[0])}</small></button>`});
+      return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small>${t}</small>`).join('')}</button>`});
   h+=list.filter(c=>c.class_date===cur).map(classCard).join('');
   h+='</div>';
   return h+(staff?'':[0,1,2].map(i=>monthCard(addM(S.month,i))).join(''));
