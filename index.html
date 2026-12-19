@@ -30,9 +30,32 @@ nav button span{display:flex;line-height:1}nav button.on{background:var(--gl);co
 img.pic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--gl)}
 .av{flex:0 0 44px!important;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--gl);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--g)}
 button.tot{display:flex;justify-content:space-between;align-items:center;text-align:left;font-weight:600}button.nv{flex:0 0 56px}.rc button{padding:0 4px;font-size:14px}
+
+.cr{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #e3f1e8}.cr:last-child{border:0}.cr>div{min-width:0;flex:1}.cr b,.cr .sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr .meta{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.bdg{background:var(--g);color:#fff;border-radius:10px;min-width:20px;height:20px;padding:0 6px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+nav button{position:relative}nav .bdg{position:absolute;top:2px;right:calc(50% - 24px)}
+#chatui{position:fixed;left:0;right:0;top:0;height:100dvh;background:#e4f3ea;z-index:50;display:none;flex-direction:column}
+#chatui.on{display:flex}.ch-h{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#c9ecd5;color:#1d4a32;font-weight:700;font-size:17px}
+.ch-h button{min-height:40px;width:40px;padding:0;border:0;background:none;color:#1d4a32;font-size:26px}
+.ch-list{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:2px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.m{display:flex;gap:6px;align-items:flex-end;max-width:100%}.m.me{flex-direction:row-reverse}.m .av{flex:0 0 32px!important;width:32px;height:32px;font-size:13px}.m .sp{flex:0 0 32px}
+.bub{max-width:80%;background:#fff;border-radius:14px;padding:6px 10px 4px;display:flex;flex-direction:column;gap:2px;position:relative;word-break:break-word}
+.me .bub{background:#d3f0dd}.bub .nm{font-weight:700;font-size:13px}.bub .tx{white-space:pre-wrap;line-height:1.3}.bub .tm{align-self:flex-end;font-size:11px;color:var(--mu);margin-left:12px}
+.bub img{display:block;max-width:100%;max-height:340px;border-radius:10px;margin:2px -4px 0;width:calc(100% + 8px);object-fit:cover;background:#cfe6d7;min-height:80px}
+.bub .rq{border-left:3px solid var(--g);background:rgba(59,155,104,.12);border-radius:6px;padding:3px 8px;font-size:13px;display:flex;flex-direction:column;overflow:hidden}.rq span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt{align-self:center;background:rgba(29,74,50,.12);color:#1d4a32;border-radius:12px;padding:2px 10px;font-size:12px;margin:8px 0}
+.ch-in{display:flex;gap:6px;align-items:flex-end;padding:8px;background:#f3fbf6;border-top:1px solid #cfe6d7}
+.ch-in textarea{flex:1;min-height:42px;max-height:120px;resize:none;border:1px solid var(--bd);border-radius:21px;padding:10px 14px;font:inherit;background:#fff;outline:0}
+.ch-in button,.ch-in label{flex:0 0 42px;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--g)}
+.ch-in #chsend{background:var(--g);color:#fff}.ch-in input{display:none}
+.chbar{display:flex;gap:8px;align-items:center;padding:6px 12px;background:#f3fbf6;border-top:1px solid #cfe6d7;font-size:13px}.chbar>div{flex:1;min-width:0;border-left:3px solid var(--g);padding-left:8px;overflow:hidden}.chbar span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chbar button{min-height:32px;width:32px;padding:0;border:0;font-size:18px}.thumbs{display:flex;gap:8px;padding:6px 12px;background:#f3fbf6;overflow-x:auto}.thumbs div{position:relative;flex:0 0 64px;height:64px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px}.thumbs b{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;font-size:13px;line-height:20px}
+#chdown{position:absolute;right:14px;bottom:76px;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;box-shadow:0 2px 8px #0003;display:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:12px;display:flex;flex-direction:column;gap:8px;z-index:3}.shade{position:absolute;inset:0;background:#0005;z-index:2}
+#viewer{position:fixed;inset:0;background:#000;z-index:60;display:none;align-items:center;justify-content:center}#viewer.on{display:flex}#viewer img{max-width:100%;max-height:100%}#viewer button{position:absolute;top:12px;right:12px;width:44px;color:#fff;border:0;background:#0008;font-size:22px}
 </style></head><body>
 <header><span id="title">Harqfolk</span><span id="swap"></span></header>
-<main id="main"></main><div id="pop"></div><nav id="nav"></nav>
+<main id="main"></main><div id="chatui"></div><div id="viewer"><button data-act="vclose">✕</button><img alt="" data-act="vclose"></div><div id="pop"></div><nav id="nav"></nav>
 <script>
 const API='https://tchudtzuawuokseukihz.supabase.co/functions/v1/swift-processor';
 const tg=window.Telegram&&Telegram.WebApp;tg?.ready();tg?.expand();
@@ -44,7 +67,7 @@ const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke
 const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),set:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>')};
 const NAMES={att:['','Ներկայություն'],ev:['','Միջոցառումներ'],shop:['','Խանութ'],chat:['','Զրույց'],sum:['','Ամփոփում']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
-let S,tab='att',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,dayPop=true,welcomeOff=false,chatTab='chat',chatRoom=-1,chatMsgs=[],annAdd=false,showAdd=false,copied=false,busy=false,found=[],memList=null;
+let S,tab='att',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,dayPop=true,welcomeOff=false,chatTab='chat',annAdd=false,showAdd=false,copied=false,busy=false,found=[],memList=null;
 const files={},sizes={},form={},shown={},open={},pick={},audOpen={};
 const dmy=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
 const local=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Yerevan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
@@ -59,7 +82,7 @@ async function call(action,data){
     const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,initData:tg?.initData||'',...data})});
     const j=await r.json();
     if(!r.ok)throw new Error(j.error||j.message||'Սխալ');
-    if(j.found)found=j.found;else if(j.info)info=j.info;else if(j.members)memList=j.members;else if(j.chat){chatMsgs=j.chat.messages;chatRoom=j.chat.room}else S=j;
+    if(j.found)found=j.found;else if(j.info)info=j.info;else if(j.members)memList=j.members;else if(j.chat||j.rooms){}else S=j;
     return true;
   }catch(e){alert(e.message)}
   finally{busy=false;document.body.style.opacity=1;render()}
@@ -205,8 +228,6 @@ function memView(){
 
 /* ---------- Զրույց ---------- */
 const roomName=r=>r===-1?'Ընդհանուր':group(r);
-const msgHtml=m=>{const own=m.member_id===S.me.id,nm=m.members?.full_name||'',av=m.members?.photo_url?`<img class="av" style="flex:0 0 34px!important;width:34px;height:34px" loading="lazy" src="${esc(m.members.photo_url)}" alt="">`:`<span class="av" style="flex:0 0 34px!important;width:34px;height:34px">${esc(nm.slice(0,1))}</span>`;
-  return `<div style="display:flex;gap:8px;align-items:flex-end;${own?'flex-direction:row-reverse':''}">${av}<div style="max-width:78%;background:${own?'#d3f0dd':'#eef3ef'};border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px"><div class="sub">${own?'':esc(nm)+' · '}${local(m.created_at).slice(-5)}${own||ro()?` <span data-act="delmsg:${m.id}" style="padding:0 6px">✕</span>`:''}</div>${m.image_url?`<img src="${esc(m.image_url)}" loading="lazy" style="width:100%;border-radius:8px" alt="">`:''}${m.body?`<div class="pre">${esc(m.body)}</div>`:''}</div></div>`};
 function annSection(){
   const head=S.me.role==='head';
   let h='';
@@ -214,37 +235,151 @@ function annSection(){
   h+=S.ann.slice(0,3).map(a=>`<div class="card" style="background:#eaf8ef"><b>Հայտարարություն</b><span class="pre">${esc(a.body)}</span><span class="sub">${dmy(local(a.created_at))}${head?' · '+(a.audience.length?a.audience.map(i=>i===0?'Հիմնական':i).join(', '):'Բոլորը'):''}</span>${head?btn('Ջնջել','delann:'+a.id,'red'):''}</div>`).join('');
   return h;
 }
+let roomList=[],chatOpen=false,CH=null,tmpN=0;
+const hhmm=t=>local(t).slice(-5);
+const dayKey=t=>local(t).slice(0,10);
+const dayLabel=k=>{const t=S?.today||'';if(k===t)return 'Այսօր';const y=new Date(Date.parse(t)-864e5).toISOString().slice(0,10);return k===y?'Երեկ':dmy(k)};
+const prev=m=>m.photo?'📷 '+(m.body||'Նկար'):(m.body||'');
+const unreadAll=()=>roomList.reduce((n,r)=>n+r.unread,0);
 function chatView(){
   let h=`<div class="row">${btn('Զրույց','ct:chat',chatTab==='chat'?'on':'')}${btn('Մասնակիցներ','ct:mem',chatTab==='mem'?'on':'')}</div>`;
   if(chatTab==='mem')return h+memView();
-  const rooms=[-1,...(staff||S.me.in_main?[0]:[]),...(staff?S.groups.map(g=>g.id):[S.me.group_id])].filter((v,i,a)=>a.indexOf(v)===i);
-  return h+annSection()+`<div class="card"><select data-form="croom">${rooms.map(r=>`<option value="${r}" ${r===chatRoom?'selected':''}>${esc(r===0?'Հիմնական խումբ':roomName(r))}</option>`).join('')}</select><div id="msgs" style="display:flex;flex-direction:column;gap:10px;max-height:48vh;overflow:auto">${chatMsgs.map(msgHtml).join('')||'<span class="sub">—</span>'}</div></div>`
-   +`<div class="card"><textarea data-form="msg" style="min-height:60px">${esc(form.msg)}</textarea>${fileBox('chatimg','Նկար')}${btn('Ուղարկել','say','on')}</div>`;
+  const rows=roomList.map(r=>{const n=r.id===0?'Հիմնական խումբ':roomName(r.id),l=r.last;
+    return `<div class="cr" data-act="room:${r.id}"><span class="av">${esc(n.slice(0,1))}</span><div><b>${esc(n)}</b><span class="sub">${l?esc((l.by?l.by.split(' ')[0]+': ':'')+prev(l)):''}</span></div><div class="meta"><span class="sub">${l?(dayKey(l.at)===S.today?hhmm(l.at):dmy(dayKey(l.at))):''}</span>${r.unread?`<span class="bdg">${r.unread>99?'99+':r.unread}</span>`:''}</div></div>`}).join('');
+  return h+annSection()+`<div class="card" style="padding:4px 16px">${rows||'<span class="sub">—</span>'}</div>`;
 }
-async function poll(){
-  const last=chatMsgs.length?chatMsgs[chatMsgs.length-1].id:0;
+async function capi(action,data){
+  const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,initData:tg?.initData||'',...data})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||j.message||'Սխալ');return j;
+}
+function badge(){
+  const n=unreadAll(),b=document.querySelector('nav [data-act="tab:chat"]');if(!b)return;
+  let el=b.querySelector('.bdg');if(!n){el&&el.remove();return}
+  if(!el){el=document.createElement('span');el.className='bdg';b.appendChild(el)}el.textContent=n>99?'99+':n;
+}
+async function loadRooms(){
+  if(!S?.me?.approved||document.hidden)return;
+  try{const j=await capi('rooms',{});roomList=j.rooms;
+    if(tab==='chat'&&chatTab==='chat'&&!chatOpen&&!annAdd&&!busy)render();else badge()}catch(e){}
+}
+setInterval(()=>{if(!chatOpen)loadRooms()},20000);
+setTimeout(loadRooms,1500);
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 45% 32%)`};
+function fitChat(){const el=$('chatui'),v=window.visualViewport;el.style.height=(v?v.height:innerHeight)+'px';el.style.top=(v?v.offsetTop:0)+'px'}
+function msgNode(m,prevM,nextM){
+  const own=m.member_id===S.me.id,nm=m.members?.full_name||'',first=!prevM||prevM.member_id!==m.member_id||dayKey(prevM.created_at)!==dayKey(m.created_at)||Date.parse(m.created_at)-Date.parse(prevM.created_at)>3e5,last=!nextM||nextM.member_id!==m.member_id||dayKey(nextM.created_at)!==dayKey(m.created_at)||Date.parse(nextM.created_at)-Date.parse(m.created_at)>3e5;
+  const av=own?'':(last?(m.members?.photo_url?`<img class="av" src="${esc(m.members.photo_url)}" alt="">`:`<span class="av">${esc(nm.slice(0,1))}</span>`):'<span class="sp"></span>');
+  const rq=m.reply?`<div class="rq" data-act="goto:${m.reply.id}"><b style="color:var(--g)">${esc(m.reply.name)}</b><span>${esc(prev(m.reply))}</span></div>`:'';
+  return `${first&&(!prevM||dayKey(prevM.created_at)!==dayKey(m.created_at))?`<div class="dt">${dayLabel(dayKey(m.created_at))}</div>`:''}<div class="m ${own?'me':''}" style="margin-top:${first?6:0}px" id="m${m.id}">${av}<div class="bub" data-act="msg:${m.id}">${!own&&first?`<span class="nm" style="color:${hue(nm)}">${esc(nm)}</span>`:''}${rq}${m.image_url?`<img data-act="img" src="${esc(m.image_url)}" loading="lazy" alt="">`:''}${m.body?`<span class="tx">${esc(m.body)}</span>`:''}<span class="tm">${m.pending?'…':hhmm(m.created_at)}</span></div></div>`;
+}
+function drawMsgs(keep){
+  const el=$('chlist');if(!el)return;
+  const near=el.scrollHeight-el.scrollTop-el.clientHeight<140,hb=el.scrollHeight,ht=el.scrollTop;
+  const all=[...CH.msgs,...CH.pend];
+  el.innerHTML=all.map((m,i)=>msgNode(m,all[i-1],all[i+1])).join('');
+  if(keep==='top')el.scrollTop=ht+(el.scrollHeight-hb);else if(keep==='bottom'||near)el.scrollTop=el.scrollHeight;else el.scrollTop=ht;
+  const d=$('chdown');if(d)d.style.display=(!near&&keep!=='bottom'&&CH.fresh)?'flex':'none';
+}
+function drawBars(){
+  $('chbars').innerHTML=(CH.reply?`<div class="chbar"><div><b style="color:var(--g)">${esc(CH.reply.name)}</b><span>${esc(prev(CH.reply))}</span></div><button data-act="rclose">✕</button></div>`:'')
+   +(CH.imgs.length?`<div class="thumbs">${CH.imgs.map((f,i)=>`<div><img src="${f.url}" alt=""><b data-act="rmimg:${i}">×</b></div>`).join('')}</div>`:'');
+}
+const SEND=svg('<path d="M3 11l18-8-8 18-2-8z"/>'),CLIP=svg('<path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.5 3.5 0 015 5L10 17.5a2 2 0 01-3-3l7-7"/>');
+async function openRoom(r){
+  chatOpen=true;const n=r===0?'Հիմնական խումբ':roomName(r);
+  CH={room:r,name:n,msgs:[],pend:[],more:false,reply:null,imgs:[],fresh:false,loading:false,sel:null};
+  document.body.style.overflow='hidden';
+  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span class="av" style="flex:0 0 38px!important;width:38px;height:38px">${esc(n.slice(0,1))}</span><span>${esc(n)}</span></div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
+  $('chatui').classList.add('on');fitChat();
+  try{tg.BackButton.show();tg.BackButton.onClick(closeRoom)}catch(e){}
+  try{const j=await capi('chat',{room:r});CH.msgs=j.chat.messages;CH.more=j.chat.more;drawMsgs('bottom')}catch(e){alert(e.message)}
+}
+function closeRoom(){
+  chatOpen=false;CH=null;document.body.style.overflow='';$('chatui').classList.remove('on');$('chatui').innerHTML='';
+  try{tg.BackButton.hide();tg.BackButton.offClick(closeRoom)}catch(e){}
+  loadRooms();
+}
+async function pollChat(){
+  if(!chatOpen||!CH||document.hidden||CH.loading)return;
+  const room=CH.room,last=CH.msgs.length?CH.msgs[CH.msgs.length-1].id:0;
   try{
-    const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'chat',initData:tg?.initData||'',room:chatRoom,after:last})});
-    const j=await r.json(),el=$('msgs');
-    if(!j.chat||j.chat.room!==chatRoom||!el)return;
-    if(!last){if(!j.chat.messages.length)return;chatMsgs=j.chat.messages}else if(j.chat.messages.length)chatMsgs.push(...j.chat.messages);else return;
-    el.innerHTML=chatMsgs.map(msgHtml).join('');el.scrollTop=1e9;
+    const j=await capi('chat',{room,after:last});if(!CH||CH.room!==room)return;
+    if(j.chat.messages.length){const el=$('chlist'),near=el.scrollHeight-el.scrollTop-el.clientHeight<140;
+      CH.msgs.push(...j.chat.messages.filter(x=>!CH.msgs.some(y=>y.id===x.id)));CH.fresh=!near;drawMsgs()}
   }catch(e){}
 }
-setInterval(()=>{if(tab==='chat'&&chatTab==='chat'&&!busy&&!document.hidden&&S?.me?.approved)poll()},5000);
+setInterval(pollChat,3000);
+async function olderChat(){
+  if(!CH||!CH.more||CH.loading||!CH.msgs.length)return;CH.loading=true;
+  try{const j=await capi('chat',{room:CH.room,before:CH.msgs[0].id});CH.msgs=[...j.chat.messages,...CH.msgs];CH.more=j.chat.more;drawMsgs('top')}catch(e){}
+  if(CH)CH.loading=false;
+}
+async function chatSend(){
+  const t=$('chtext'),text=t.value.trim();if(!text&&!CH.imgs.length)return;
+  const room=CH.room,rp=CH.reply,imgs=CH.imgs;CH.imgs=[];CH.reply=null;t.value='';t.style.height='auto';drawBars();
+  const jobs=imgs.length?imgs.map((f,i)=>({f,text:i===0?text:''})):[{f:null,text}];
+  for(const jb of jobs){
+    const p={id:'t'+(++tmpN),member_id:S.me.id,created_at:new Date().toISOString(),body:jb.text||null,image_url:jb.f?jb.f.url:null,members:{full_name:S.me.full_name,photo_url:null},reply:rp,pending:true};
+    CH.pend.push(p);drawMsgs('bottom');
+    try{
+      const data={room,text:jb.text,reply_to:rp?.id};if(jb.f)data.file=await pack(jb.f.file,1280);
+      await capi('say',data);
+      CH.pend=CH.pend.filter(x=>x!==p);await pollChat();CH.pend=CH.pend.filter(x=>x!==p);drawMsgs('bottom');
+    }catch(e){CH.pend=CH.pend.filter(x=>x!==p);drawMsgs();alert(e.message);if(!imgs.length)t.value=text}
+  }
+}
+function sheet(m){
+  const own=m.member_id===S.me.id,el=document.createElement('div');el.id='chsheet';
+  el.innerHTML=`<div class="shade" data-act="sclose"></div><div class="sheet"><button class="on" data-act="sreply:${m.id}">Պատասխանել</button>${m.body?`<button data-act="scopy:${m.id}">Պատճենել</button>`:''}${own||ro()?`<button class="red" data-act="sdel:${m.id}">Ջնջել</button>`:''}</div>`;
+  $('chatui').appendChild(el);
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='chfile')return;
+  for(const f of e.target.files)CH.imgs.push({file:f,url:URL.createObjectURL(f)});e.target.value='';drawBars();
+});
+document.addEventListener('input',e=>{if(e.target.id==='chtext'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('#chsend'))e.preventDefault()});
+document.addEventListener('scroll',e=>{if(e.target.id==='chlist'){const el=e.target;if(el.scrollTop<60)olderChat();if(el.scrollHeight-el.scrollTop-el.clientHeight<140){CH.fresh=false;$('chdown').style.display='none'}}},true);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#chlist')){const el=$('chlist');if(el&&CH&&CH.stick)el.scrollTop=el.scrollHeight}},true);
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(chatOpen){fitChat();const el=$('chlist');if(el)el.scrollTop=el.scrollHeight}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){chatOpen?pollChat():loadRooms()}});
+function chatAct(a,id,x){
+  if(a==='room'){openRoom(id);return true}
+  if(a==='chback'){closeRoom();return true}
+  if(!CH&&a!=='vclose')return false;
+  if(a==='chsend'){chatSend();return true}
+  if(a==='chdown'){const el=$('chlist');el.scrollTop=el.scrollHeight;CH.fresh=false;$('chdown').style.display='none';return true}
+  if(a==='rclose'){CH.reply=null;drawBars();return true}
+  if(a==='rmimg'){CH.imgs.splice(id,1);drawBars();return true}
+  if(a==='img'){const v=$('viewer');v.querySelector('img').src=x.dataset.src||x.src;v.classList.add('on');return true}
+  if(a==='vclose'){$('viewer').classList.remove('on');return true}
+  if(a==='msg'){const m=CH.msgs.find(z=>z.id===id);if(m)sheet(m);return true}
+  if(a==='sclose'){$('chsheet')?.remove();return true}
+  if(a==='sreply'){const m=CH.msgs.find(z=>z.id===id);$('chsheet')?.remove();if(m){CH.reply={id:m.id,name:m.members?.full_name||'',body:m.body,photo:!!m.image_url};drawBars();$('chtext').focus()}return true}
+  if(a==='scopy'){const m=CH.msgs.find(z=>z.id===id);$('chsheet')?.remove();try{navigator.clipboard.writeText(m.body)}catch(e){}return true}
+  if(a==='sdel'){$('chsheet')?.remove();if(!confirm('Ջնջե՞լ հաղորդագրությունը'))return true;capi('delMsg',{room:CH.room,id}).then(()=>{CH.msgs=CH.msgs.filter(z=>z.id!==id);drawMsgs()}).catch(e=>alert(e.message));return true}
+  if(a==='goto'){const el=$('m'+id);if(el)el.scrollIntoView({block:'center',behavior:'smooth'});return true}
+  return false;
+}
 
 /* ---------- Ամփոփում ---------- */
+let sdi=0;
+const nameList=(t,l)=>`<div class="card" style="background:#f3fbf6"><b>${t} (${l.length})</b>${l.length?l.map(n=>`<span>${esc(n)}</span>`).join(''):'<span class="sub">—</span>'}</div>`;
 function sumView(){
   const head=S.me.role==='head',ev=S.events.filter(e=>e.approved),m=sm||S.month,by=S.byGroup?.[m]||{};
   let h=`<div class="card"><div class="row"><b>Անդամներ՝ ${S.memberCount}</b><span style="text-align:right">Սպասում են՝ ${S.pending.length}</span></div></div>`;
-  const ids=Object.keys(by).map(Number).sort((a,b)=>a-b);
-  let tp=0,ty=0,ta=0;
-  h+=`<div class="card"><div class="row">${btn('‹','sm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','sm:1','nv',m>=addM(S.month,2))}</div>`
-   +ids.map(g=>{const x=by[g],fee=S.groups.find(k=>k.id===g)?.fee??S.defaultFee,amt=x.paid*fee;ty+=x.yes;tp+=x.paid;ta+=amt;
-     return `<div class="row"><span>${esc(group(g))}</span><span style="text-align:right">Ներկա՝ ${x.yes}${head?` · ${x.paid} · ${amt} ֏`:''}</span></div>`}).join('')
-   +`<div class="row"><b>Ընդամենը</b><b style="text-align:right">${ty}${head?` · ${tp} · ${ta} ֏`:''}</b></div></div>`;
-  const up=S.classes.filter(c=>c.class_date>=S.today).slice(0,12);
-  h+=`<div class="card"><b>Պարապմունքներ</b>`+(up.map(c=>btn(`${clsTitle(c)} · ${esc(group(c.group_id))} — Ներկա ${c.yes} · Բացակա ${c.no}`,'info:'+c.id,'tot')+(info&&info.class_id===c.id?`<span class="sub">Ներկա (${info.yes.length}). ${info.yes.map(esc).join(', ')}</span><span class="sub">Բացակա (${info.no.length}). ${info.no.map(esc).join(', ')}</span>`:'')).join('')||'<span class="sub">—</span>')+'</div>';
+  const dates=[...new Set(S.classes.filter(c=>c.class_date>=S.today).map(c=>c.class_date))].sort();
+  sdi=Math.min(Math.max(0,sdi),Math.max(0,dates.length-1));
+  const d=dates[sdi],cs=S.classes.filter(c=>c.class_date===d);
+  h+=`<div class="card"><div class="row">${btn('‹','sd:-1','nv',sdi<=0)}<b style="text-align:center">${d?`${WD[(new Date(d).getUTCDay()+6)%7]}, ${dmy(d)}`:'—'}</b>${btn('›','sd:1','nv',sdi>=dates.length-1)}</div>`
+   +cs.map(c=>{const open=info&&info.class_id===c.id;
+     return btn(`${esc(group(c.group_id))} · ${c.class_time?.slice(0,5)||''} — Ներկա ${c.yes} · Բացակա ${c.no}`,'info:'+c.id,'tot'+(open?' on':''))+(open?nameList('Ներկա',info.yes)+nameList('Բացակա',info.no):'')}).join('')+'</div>';
+  if(head){
+    const ids=Object.keys(by).map(Number).sort((a,b)=>a-b);let tp=0,ty=0,ta=0;
+    const rows=ids.map(g=>{const x=by[g],fee=S.groups.find(k=>k.id===g)?.fee??S.defaultFee,amt=x.paid*fee;ty+=x.yes;tp+=x.paid;ta+=amt;
+      return `<div class="row"><span>${esc(group(g))}</span><span style="text-align:right">${x.paid} · ${amt} ֏</span></div>`}).join('');
+    h+=`<div class="card">${btn(`Վճարումներ · ${mname(m)} — ${tp} · ${ta} ֏`,'show:paym','tot')}`+(shown.paym?`<div class="row">${btn('‹','sm:-1','nv',m<=S.month)}<span></span>${btn('›','sm:1','nv',m>=addM(S.month,2))}</div>${rows||'<span class="sub">—</span>'}`:'')+'</div>';
+  }
   h+=`<div class="card"><b>Միջոցառումներ</b>`+(ev.map(e=>{const k='sev'+e.id,js=S.joinsAll.filter(j=>j.event_id===e.id);
     return btn(`${e.icon||''} ${esc(e.title)} · ${dmy(local(e.starts_at))} — ${js.length} · ${js.length*e.price} ֏`,'show:'+k,'tot')+(shown[k]?`<span class="sub">${js.map(j=>esc(j.members.full_name)).join(', ')||'—'}</span>`:'')}).join('')||'<span class="sub">—</span>')+'</div>';
   const all=S.ordersAll.filter(o=>S.products.some(p=>p.id===o.product_id));
@@ -307,7 +442,7 @@ function render(){
   $('main').innerHTML=settings?setView():(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView,chat:chatView,sum:sumView}[tab]()+(staff&&['ev','shop'].includes(tab)?staffExtra():'');
   $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='sum'||staff).map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span>${v}`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
   $('pop').innerHTML=popup();
-  const ms_=$('msgs');if(ms_)ms_.scrollTop=1e9;
+  badge();
 }
 
 function parseDate(s){
@@ -323,14 +458,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const i1=b.dataset.act.indexOf(':'),a=i1<0?b.dataset.act:b.dataset.act.slice(0,i1),rest=i1<0?'':b.dataset.act.slice(i1+1);
   const i2=rest.indexOf(':'),x=i2<0?rest:rest.slice(0,i2),y=i2<0?'':rest.slice(i2+1),id=+x;
-  if(a==='tab'){tab=x;settings=false;day=null;cur=null;info=null;if(x==='chat')return call('chat',{room:chatRoom})}
-  else if(a==='ct'){chatTab=x;if(x==='mem'&&!memList)return call('members');if(x==='chat')return call('chat',{room:chatRoom})}
+  if(chatAct(a,id,b))return;
+  if(a==='tab'){tab=x;settings=false;day=null;cur=null;info=null;if(x==='chat')loadRooms()}
+  else if(a==='ct'){chatTab=x;if(x==='mem'&&!memList)return call('members');if(x==='chat')loadRooms()}
+  else if(a==='sd'){sdi+=+x;info=null}
   else if(a==='annadd')annAdd=true;
   else if(a==='postAnn'){if(!form.a_text)return alert('Գրեք հայտարարությունը');return call('postAnn',{text:form.a_text,audience:fv('a_','aud')}).then(()=>{delete form.a_text;delete form.a_aud;annAdd=false;render()})}
   else if(a==='delann')return confirm('Ջնջե՞լ')&&call('delAnn',{ann_id:id});
   else if(a==='readann')return call('readAnn',{ann_id:id});
-  else if(a==='say'){if(!form.msg&&!files.chatimg)return;return send('say',{room:chatRoom,text:form.msg||''},'chatimg').then(ok=>{if(ok){delete form.msg;render()}})}
-  else if(a==='delmsg')return call('delMsg',{id,room:chatRoom});
   else if(a==='set'){settings=!settings;found=[]}
   else if(a==='swap'){staff=!staff;settings=false;cur=null;info=null;if(!staff&&tab==='sum')tab='att'}
   else if(a==='mo')open[x]=!open[x];
@@ -392,7 +527,6 @@ document.addEventListener('change',e=>{
   const k=e.target.dataset.file;if(k){files[k]=e.target.files[0];return render()}
   const fk=e.target.dataset.form;if(fk&&/date$/.test(fk)){const d=parseDate(e.target.value);if(d){form[fk]=dmy(d);e.target.value=form[fk]}}
   if(fk&&/^(rgroup|rday|group|mgroup)$/.test(fk))render();
-  if(fk==='croom'){chatRoom=+e.target.value;chatMsgs=[];call('chat',{room:chatRoom})}
 });
 $('main').innerHTML='';call('state');
 try{if(tg&&tg.initDataUnsafe?.user&&tg.initDataUnsafe.user.allows_write_to_pm!==true)tg.requestWriteAccess()}catch(e){}
