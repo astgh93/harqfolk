@@ -67,6 +67,47 @@ nav button span{width:38px;height:30px;border-radius:15px;align-items:center;jus
 nav button.on{background:transparent;color:var(--g)}nav button.on span{background:var(--gl);color:var(--g)}
 .av{background:var(--sand);color:var(--brn)}.av.c1{background:#9dbb97;color:#fff}.av.c2{background:var(--navy);color:#fff}.av.c3{background:var(--brn);color:#fff}.av.c4{background:#6f9a78;color:#fff}
 .cal button.cls,.cal button.ev{background:var(--gl)}
+
+/* ---- dark emerald theme ---- */
+:root{--g:#4fb383;--gl:#1f4a43;--bd:#2d5f56;--tx:#e8f2e6;--mu:#9bbcad;--gold:#e6c673}
+html{background:#0d2623}body{background:radial-gradient(120% 80% at 50% 0,#1b4a42 0,#11302c 45%,#0b201e 100%) fixed;color:var(--tx);min-height:100dvh}
+header{background:transparent;color:var(--tx);border-radius:0}header:after{opacity:.5}
+#title:before{background-color:#2d5f56}
+header button{border-color:#3e7a6c;color:#cfe8dc;background:rgba(255,255,255,.04)}
+.card{background:#18403a;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.card[style*="background"]{background:#215049!important}
+button{background:transparent;border-color:#4fb383;color:#9fe0bf}
+button.on{background:linear-gradient(180deg,#58c58b,#3f9d70);border-color:#3f9d70;color:#fff}
+button.red{border-color:#e0705f;color:#ff9b8c}button.red.on{background:#c0392b;color:#fff;border-color:#c0392b}
+button:disabled{background:#1b3b36;border-color:#1b3b36;color:#5f857a}
+input,select,textarea{background:#12322d;color:var(--tx);border-color:#2f6a5e}
+input::placeholder{color:#6f958a}
+nav{background:#12332e;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+nav button{background:transparent;color:#a9cbbd}nav button.on{color:var(--gold)}nav button.on span{background:#245a50;color:var(--gold)}
+.cr{border-color:#255048}
+.cal button.no{background:#4a2420;color:#ffb3a8;border-color:#c0392b}
+.cal button.cls,.cal button.ev{background:#245a50}.cal .dn{color:var(--tx)}.cal button:disabled{color:#5f857a}
+.cal button.sel{outline-color:var(--gold)}
+.av{background:var(--gold);color:#5b4420}.av.c1{background:#58c58b;color:#0f3a2a}.av.c2{background:#2f8a7d;color:#fff}.av.c3{background:#3d6b8a;color:#fff}.av.c4{background:#8a6a4a;color:#fff}
+.bdg{background:var(--gold);color:#3a2d12}
+#chatui{background:#0f2b27}.ch-h{background:#17433c;color:var(--tx)}.ch-h button{color:var(--tx)}
+.bub{background:#1d4a43}.me .bub{background:#2a6b58}.bub .rq{background:rgba(255,255,255,.08)}
+.dt{background:rgba(255,255,255,.1);color:#cfe8dc}
+.ch-in,.chbar,.thumbs{background:#12332e;border-color:#255048}.ch-in textarea{background:#0f2b27}
+.sheet{background:#18403a}.pic,img.pic{background:#1f4a43}.bub img{background:#1f4a43}
+.sub{color:var(--mu)}
+b[style*="color:#c0392b"]{color:#ff9b8c!important}
+/* ---- home launcher ---- */
+body.home{padding-bottom:0}body.home header{padding-bottom:6px}
+.home-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;align-content:center;min-height:calc(100dvh - 90px);padding:8px 10px 24px}
+.tile{background:none!important;border:0!important;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--tx);font-size:15px;position:relative}
+.tile:last-child:nth-child(odd){grid-column:1/-1}
+.tile .ti{width:min(38vw,150px);aspect-ratio:1;border-radius:32px;display:flex;align-items:center;justify-content:center;color:var(--gold);box-shadow:0 14px 22px rgba(0,0,0,.45),inset 0 3px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.28);background:linear-gradient(160deg,#69d397,#3a9a6c)}
+.tile.t1 .ti{background:linear-gradient(160deg,#3f9d92,#236f68)}.tile.t3 .ti{background:linear-gradient(160deg,#3f9d92,#236f68)}
+.tile .ti svg{width:46%;height:46%;stroke-width:1.6;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
+.tile .bdg{position:absolute;top:-6px;right:calc(50% - min(19vw,75px) - 4px);min-width:26px;height:26px;font-size:14px}
+header .hb{min-height:40px;width:40px;padding:0;font-size:24px;margin-right:6px;flex:0 0 40px}
+#title.in:before{display:none}
 </style></head><body>
 <header><span id="title">Harqfolk</span><span id="swap"></span></header>
 <main id="main"></main><div id="chatui"></div><div id="viewer"><button data-act="vclose">✕</button><img alt="" data-act="vclose"></div><div id="pop"></div><nav id="nav"></nav>
@@ -81,7 +122,7 @@ const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke
 const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),set:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>')};
 const NAMES={chat:['','Զրուցարան'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],sum:['','Ամփոփում']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
-let S,tab='att',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',showAdd=false,copied=false,busy=false,found=[],memList=null;
+let S,tab='home',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',showAdd=false,copied=false,busy=false,found=[],memList=null;
 const files={},sizes={},form={},shown={},open={},pick={},audOpen={};
 const dmy=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
 const local=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Yerevan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
@@ -305,7 +346,7 @@ async function capi(action,data){
   const j=await r.json();if(!r.ok)throw new Error(j.error||j.message||'Սխալ');return j;
 }
 function badge(){
-  const n=unreadAll(),b=document.querySelector('nav [data-act="tab:chat"]');if(!b)return;
+  const n=unreadAll(),b=document.querySelector('[data-act="tab:chat"]');if(!b)return;
   let el=b.querySelector('.bdg');if(!n){el&&el.remove();return}
   if(!el){el=document.createElement('span');el.className='bdg';b.appendChild(el)}el.textContent=n>99?'99+':n;
 }
@@ -490,6 +531,9 @@ function popup(){
   return '';
 }
 
+function homeView(){
+  return `<div class="home-g">`+Object.entries(NAMES).filter(([k])=>k!=='sum'||staff).map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${v}</button>`).join('')+`</div>`;
+}
 function render(){
   $('swap').innerHTML=$('nav').innerHTML=$('pop').innerHTML='';
   if(!S){$('main').innerHTML=btn('Կրկնել','reload');return}
@@ -498,8 +542,11 @@ function render(){
     $('main').innerHTML=`<div class="card"><label>Անուն Ազգանուն<input data-form="name" value="${esc(form.name)}"></label><label>Հեռախոսահամար<input type="tel" data-form="phone" value="${esc(form.phone)}"></label><label>Սերունդ<select data-form="group"><option value=""></option>${S.groups.map(g=>`<option value="${g.id}" ${form.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${btn('Գրանցվել','register','on')}</div>`;return}
   if(!S.me.approved){$('main').innerHTML=`<div class="card"><b>${esc(S.me.full_name)}</b><span>Սպասում է հաստատման</span>${btn('Թարմացնել','reload')}</div>`;return}
   if(S.me.role==='member'){staff=false;settings=false}else{if(!seeded){seeded=true;staff=true}$('swap').innerHTML=(staff&&S.me.role==='head'?btn(ICO.set,'set'):'')+btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap')}
-  if(tab==='sum'&&!staff)tab='att';
-  $('title').textContent=settings?'Կարգավորումներ':NAMES[tab][1];
+  if(tab==='sum'&&!staff)tab='home';
+  const home=tab==='home'&&!settings;document.body.classList.toggle('home',home);
+  $('title').className=home?'':'in';
+  $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'Harqfolk':NAMES[tab][1]);
+  if(home){$('main').innerHTML=homeView();$('pop').innerHTML=popup();badge();return}
   $('main').innerHTML=settings?setView():(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView,chat:chatView,sum:sumView}[tab]()+(staff&&['ev','shop'].includes(tab)?staffExtra():'');
   $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='sum'||staff).map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span>${v}`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
   $('pop').innerHTML=popup();
