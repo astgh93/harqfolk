@@ -66,7 +66,7 @@ const MONTHS=['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայ�
 const WD=['Երկուշաբթի','Երեքշաբթի','Չորեքշաբթի','Հինգշաբթի','Ուրբաթ','Շաբաթ','Կիրակի'];
 const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),set:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>')};
-const NAMES={chat:['','Զրույց'],att:['','Ներկայություն'],ev:['','Միջոցառումներ'],shop:['','Խանութ'],sum:['','Ամփոփում']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
+const NAMES={chat:['','Զրուցարան'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],sum:['','Ամփոփում']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
 let S,tab='att',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',showAdd=false,copied=false,busy=false,found=[],memList=null;
 const files={},sizes={},form={},shown={},open={},pick={},audOpen={};
@@ -119,7 +119,7 @@ const memGroups=m=>[m.group_id,...(m.extra_groups||[]),...(m.in_main?[0]:[])];
 const isMine=c=>memGroups(S.me).includes(c.group_id);
 const clsTitle=c=>`${weekday(c.class_date)}, ${dmy(c.class_date)}${timeOf(c)?', '+timeOf(c):''}`;
 const seeEv=e=>staff||!e.audience?.length||memGroups(S.me).some(g=>e.audience.includes(g))||e.created_by===S.me.id;
-const bankBox=()=>S.bank?`<div class="card" style="background:#eaf8ef"><span class="pre">${esc(S.bank)}</span>${btn(copied?'✓ Պատճենված է':'Պատճենել','copy')}</div>`:'';
+const bankBox=b=>(b||S.bank)?`<div class="card" style="background:#eaf8ef"><span class="pre">${esc(b||S.bank)}</span>${btn(copied?'✓ Պատճենված է':'Պատճենել','copy')}</div>`:'';
 
 function grid(m,cell){
   const y=+m.slice(0,4),mo=+m.slice(5,7),first=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
@@ -165,7 +165,7 @@ function attView(){
 }
 
 /* ---------- Միջոցառումներ ---------- */
-const evDef=e=>e?{title:e.title,icon:e.icon||'🎉',date:dmy(local(e.starts_at)),time:local(e.starts_at).slice(-5),place:e.place||'',about:e.about||'',price:e.price,aud:e.audience||[]}:{icon:'🎉',aud:[]};
+const evDef=e=>e?{title:e.title,icon:e.icon||'🎉',date:dmy(local(e.starts_at)),time:local(e.starts_at).slice(-5),place:e.place||'',about:e.about||'',price:e.price,bank:e.bank||'',aud:e.audience||[]}:{icon:'🎉',aud:[],bank:S.bank||''};
 const evOf=p=>p[0]==='e'?S.events.find(x=>x.id===+p.slice(1,-1)):null;
 const fv=(p,k)=>form[p+k]!==undefined?form[p+k]:(evDef(evOf(p))[k]??'');
 function evForm(p){
@@ -175,7 +175,7 @@ function evForm(p){
     +(pick[p]?`<div class="emo">${EMO.map(i=>`<button data-act="ic:${p}:${i}">${i}</button>`).join('')}</div>`:'')
     +`<label>Ամսաթիվ<span class="row"><input ${fk('date')} inputmode="numeric" value="${esc(fv(p,'date'))}"><input type="date" id="pick${p}" tabindex="-1" style="flex:0 0 1px;opacity:0;padding:0;border:0"><button data-act="cal:${p}" aria-label="Օրացույց" style="flex:0 0 52px;display:flex;align-items:center;justify-content:center">${ICO.att}</button></span></label>
     <label>Ժամ<input type="time" ${fk('time')} value="${esc(fv(p,'time'))}"></label><label>Վայր<input ${fk('place')} value="${esc(fv(p,'place'))}"></label>
-    <label>Մանրամասն<input ${fk('about')} value="${esc(fv(p,'about'))}"></label><label>Մասնակցության վճար<input ${fk('price')} inputmode="numeric" value="${esc(fv(p,'price'))}"></label>
+    <label>Մանրամասն<input ${fk('about')} value="${esc(fv(p,'about'))}"></label><label>Մասնակցության վճար<input ${fk('price')} inputmode="numeric" value="${esc(fv(p,'price'))}"></label><label>Բանկային տվյալներ<textarea ${fk('bank')}>${esc(fv(p,'bank'))}</textarea></label>
     ${audPick(p)}`;
 }
 function audPick(p){
@@ -186,7 +186,7 @@ function audPick(p){
 function evData(p){
   const d=parseDate(fv(p,'date'));
   if(!fv(p,'title')||!d||!fv(p,'time')){alert('Լրացրեք անվանումը, ամսաթիվը և ժամը');return null}
-  return {title:fv(p,'title'),icon:fv(p,'icon')||'🎉',starts_at:`${d}T${fv(p,'time')}:00+04:00`,place:fv(p,'place')||'',about:fv(p,'about')||'',price:String(fv(p,'price')??'').trim()===''?null:+fv(p,'price')||0,audience:fv(p,'aud')};
+  return {title:fv(p,'title'),icon:fv(p,'icon')||'🎉',starts_at:`${d}T${fv(p,'time')}:00+04:00`,place:fv(p,'place')||'',about:fv(p,'about')||'',price:String(fv(p,'price')??'').trim()===''?null:+fv(p,'price')||0,bank:fv(p,'bank')||'',audience:fv(p,'aud')};
 }
 const audLabel=e=>e.audience?.length?e.audience.map(i=>i===0?'Հիմնական':i).join(', '):'Բոլորը';
 function evView(){
@@ -205,10 +205,10 @@ function evView(){
 }
 function evMine(e,my,pr,upcoming){
   const k='ev'+e.id;
-  if(!my)return (pr?bankBox()+fileBox(k,'Վճարման կտրոն'):'')+btn('Մասնակցում եմ','join:'+e.id,'on');
+  if(!my)return (pr?bankBox(e.bank)+fileBox(k,'Վճարման կտրոն'):'')+btn('Մասնակցում եմ','join:'+e.id,'on',pr&&!files[k]);
   let h=`<b style="color:var(--g)">✓ Գրանցված եք</b>`;
   if(e.price==null)h+=`<span class="sub">Գումարը կհայտարարվի</span>`;
-  else if(pr&&!my.receipt_id)h+=`<b style="color:#c0392b">Վճարման ենթակա՝ ${e.price} ֏</b>`+bankBox()+fileBox(k,'Վճարման կտրոն')+btn('Վճարել','payev:'+e.id,'on',!files[k]);
+  else if(pr&&!my.receipt_id)h+=`<b style="color:#c0392b">Վճարման ենթակա՝ ${e.price} ֏</b>`+bankBox(e.bank)+fileBox(k,'Վճարման կտրոն')+btn('Վճարել','payev:'+e.id,'on',!files[k]);
   else if(pr)h+=`<span class="sub">✓ Վճարված է</span>`;
   if(my.cancel_req)h+=`<span class="sub">Չեղարկման հայտը ուղարկված է</span>`;
   else if(upcoming)h+=btn('Չեղարկման հայտ','creq:'+e.id,'red');
@@ -236,8 +236,7 @@ function editForm(p){
 function shopView(){
   let h='';
   if(staff){
-    h+=''
-     +`<div class="card"><label>Անվանում<input data-form="pname" value="${esc(form.pname)}"></label><div class="col"><b>Չափսեր</b><div class="chips sz">${[...new Set([...PRE,...szSel()])].map(z=>btn(esc(z),'psz:'+z,szSel().includes(z)?'on':'')).join('')}</div><div class="row"><input data-form="psizenew" value="${esc(form.psizenew)}">${btn('+','pszadd','nv')}</div></div><label>Նկարագրություն<textarea data-form="pdescr">${esc(form.pdescr)}</textarea></label><label>Գին<input data-form="pprice" inputmode="numeric" value="${esc(form.pprice)}"></label>${fileBox('pimg','Նկար')}${btn('Ավելացնել ապրանք','addProd','on')}</div>`;
+    h+=shopAdd?`<div class="card"><label>Անվանում<input data-form="pname" value="${esc(form.pname)}"></label><div class="col"><b>Չափսեր</b><div class="chips sz">${[...new Set([...PRE,...szSel()])].map(z=>btn(esc(z),'psz:'+z,szSel().includes(z)?'on':'')).join('')}</div><div class="row"><input data-form="psizenew" value="${esc(form.psizenew)}">${btn('+','pszadd','nv')}</div></div><label>Նկարագրություն<textarea data-form="pdescr">${esc(form.pdescr)}</textarea></label><label>Գին<input data-form="pprice" inputmode="numeric" value="${esc(form.pprice)}"></label>${fileBox('pimg','Նկար')}${btn('Ավելացնել ապրանք','addProd','on')}</div>`:`<button data-act="shopadd" class="on">+ Ավելացնել ապրանք</button>`;
   }
   return h+S.products.map(p=>{
     const k='p'+p.id,list=(p.sizes||'').split(',').filter(Boolean),size=sizes[p.id]||list[0]||'',got=S.orders.filter(o=>o.product_id===p.id);
@@ -247,7 +246,7 @@ function shopView(){
 }
 
 /* ---------- Մասնակիցներ ---------- */
-let mcard=null,isd='y',pgs=null;
+let shopAdd=false,mcard=null,isd='y',pgs=null;
 const debtOf=id=>(S.debts||[]).find(d=>d.member_id===id)?.amount||0;
 const ROLES={head:'Ղեկավար',team:'Կազմակերպիչ',member:'Մասնակից'};
 function memCard(m){
@@ -262,6 +261,8 @@ function memView(){
 }
 
 /* ---------- Զրույց ---------- */
+const avLabel=n=>{const m=n.match(/^\d+/);return m?m[0]:n.slice(0,1)};
+const avHtml=(n,photo,sz)=>photo?`<img class="av" src="${esc(photo)}" alt="" ${sz?`style="flex:0 0 ${sz}px!important;width:${sz}px;height:${sz}px"`:''}>`:`<span class="av" ${sz?`style="flex:0 0 ${sz}px!important;width:${sz}px;height:${sz}px"`:''}>${esc(avLabel(n))}</span>`;
 const roomName=r=>r===-1?'Ընդհանուր':group(r);
 const rName=r=>r.id===0?'Հիմնական խումբ':roomName(r.id);
 function sortRooms(l){
@@ -279,10 +280,10 @@ const dayLabel=k=>{const t=S?.today||'';if(k===t)return 'Այսօր';const y=new
 const prev=m=>m.photo?'📷 '+(m.body||'Նկար'):(m.body||'');
 const unreadAll=()=>roomList.reduce((n,r)=>n+r.unread,0);
 function chatView(){
-  let h=`<div class="row">${btn('Զրույց','ct:chat',chatTab==='chat'?'on':'')}${btn('Մասնակիցներ','ct:mem',chatTab==='mem'?'on':'')}</div>`;
+  let h=`<div class="row">${btn('Զրուցարան','ct:chat',chatTab==='chat'?'on':'')}${btn('Մասնակիցներ','ct:mem',chatTab==='mem'?'on':'')}</div>`;
   if(chatTab==='mem')return h+memView();
   const rows=sortRooms(roomList).map(r=>{const n=r.id===0?'Հիմնական խումբ':roomName(r.id),l=r.last;
-    return `<div class="cr" data-act="room:${r.id}"><span class="av">${esc(n.slice(0,1))}</span><div><b>${esc(n)}</b><span class="sub">${l?esc((l.by?l.by.split(' ')[0]+': ':'')+prev(l)):''}</span></div><div class="meta"><span class="sub">${l?(dayKey(l.at)===S.today?hhmm(l.at):dmy(dayKey(l.at))):''}</span>${r.unread?`<span class="bdg">${r.unread>99?'99+':r.unread}</span>`:''}</div></div>`}).join('');
+    return `<div class="cr" data-act="room:${r.id}">${avHtml(n,r.photo)}<div><b>${esc(n)}</b><span class="sub">${l?esc((l.by?l.by.split(' ')[0]+': ':'')+prev(l)):''}</span></div><div class="meta"><span class="sub">${l?(dayKey(l.at)===S.today?hhmm(l.at):dmy(dayKey(l.at))):''}</span>${r.unread?`<span class="bdg">${r.unread>99?'99+':r.unread}</span>`:''}</div></div>`}).join('');
   return h+`<div class="card" style="padding:4px 16px">${rows||'<span class="sub">—</span>'}</div>`;
 }
 async function capi(action,data){
@@ -326,7 +327,7 @@ async function openRoom(r){
   chatOpen=true;const n=r===0?'Հիմնական խումբ':roomName(r);
   CH={room:r,name:n,msgs:[],pend:[],more:false,reply:null,imgs:[],fresh:false,loading:false,sel:null};
   document.body.style.overflow='hidden';
-  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span class="av" style="flex:0 0 38px!important;width:38px;height:38px">${esc(n.slice(0,1))}</span><span>${esc(n)}</span></div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
+  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span id="chav">${avHtml(n,(roomList.find(z=>z.id===r)||{}).photo,38)}</span><span style="flex:1">${esc(n)}</span>${S.me.role==='head'?`<label class="rph" style="flex:0 0 auto;padding:6px 10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<input type="file" accept="image/*" id="rphoto" style="display:none"></label>${(roomList.find(z=>z.id===r)||{}).photo?'<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>':''}`:''}</div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
   $('chatui').classList.add('on');fitChat();
   try{tg.BackButton.show();tg.BackButton.onClick(closeRoom)}catch(e){}
   try{const j=await capi('chat',{room:r});CH.msgs=j.chat.messages;CH.more=j.chat.more;drawMsgs('bottom')}catch(e){alert(e.message)}
@@ -371,7 +372,14 @@ function sheet(m){
   el.innerHTML=`<div class="shade" data-act="sclose"></div><div class="sheet"><button class="on" data-act="sreply:${m.id}">Պատասխանել</button>${m.body?`<button data-act="scopy:${m.id}">Պատճենել</button>`:''}${own||ro()?`<button class="red" data-act="sdel:${m.id}">Ջնջել</button>`:''}</div>`;
   $('chatui').appendChild(el);
 }
+async function setRoomPhoto(file){
+  if(!CH)return;const r=CH.room;
+  try{await capi('roomPhoto',{room:r,file:file?await pack(file,400):null});await loadRooms();
+    const o=$('chatui');if(chatOpen&&CH&&CH.room===r){const p=(roomList.find(z=>z.id===r)||{}).photo;o.querySelector('#chav').innerHTML=avHtml(CH.name,p,38);const h=o.querySelector('.ch-h');h.querySelector('[data-act="rphdel"]')?.remove();if(p)h.insertAdjacentHTML('beforeend','<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>')}}
+  catch(e){alert(e.message)}
+}
 document.addEventListener('change',e=>{
+  if(e.target.id==='rphoto'){const f=e.target.files[0];e.target.value='';if(f)setRoomPhoto(f);return}
   if(e.target.id!=='chfile')return;
   for(const f of e.target.files)CH.imgs.push({file:f,url:URL.createObjectURL(f)});e.target.value='';drawBars();
 });
@@ -426,7 +434,7 @@ function sumView(){
   h+=`<div class="card"><b>Միջոցառումներ</b>`+(ev.map(e=>{const k='sev'+e.id,js=S.joinsAll.filter(j=>j.event_id===e.id);
     return btn(`${e.icon||''} ${esc(e.title)} - ${js.length}${e.price>0?' - '+js.length*e.price+' ֏':''}`,'show:'+k,'tot')+evPeople(e,js,shown[k])}).join('')||'<span class="sub">—</span>')+'</div>';
   const all=S.ordersAll.filter(o=>S.products.some(p=>p.id===o.product_id));
-  h+=`<div class="card"><b>Խանութ</b>`+S.products.flatMap(p=>{const os=all.filter(o=>o.product_id===p.id),sz=[...new Set(os.map(o=>o.size||''))].sort();
+  h+=`<div class="card"><b>Ընտրանի</b>`+S.products.flatMap(p=>{const os=all.filter(o=>o.product_id===p.id),sz=[...new Set(os.map(o=>o.size||''))].sort();
       return sz.map(z=>{const k='sp'+p.id+'_'+z,l=os.filter(o=>(o.size||'')===z);
         return btn(`${esc(p.name||'—')} - ${z?esc(z):'—'} - ${l.length} - ${l.length*p.price} ֏`,'show:'+k,'tot')+(shown[k]?ordList(l):'')})}).join('')+'</div>';
   return h;
@@ -459,7 +467,7 @@ function popup(){
   const head=(t,x)=>`<div class="row"><b style="font-size:20px">${t}</b><button data-act="${x}" aria-label="Փակել" style="flex:0 0 48px;border:0">×</button></div>`;
   if(!staff&&S.welcome&&(ro()?!welcomeOff:!S.me.welcomed))return `<div class="card"><b style="font-size:20px">Harqfolk</b><span class="pre">${esc(S.welcome)}</span>${btn('Շարունակել','welc','on')}</div>`;
   const ow=(S.owed||[])[0];
-  if(owedPop&&ow)return `<div class="card">${head('Վճարման ենթակա գումար','close:o')}<b>${esc(ow.title)} — ${ow.price} ֏</b>${S.owed.length>1?`<span class="sub">Ընդհանուր՝ ${S.owed.reduce((a,o)=>a+o.price,0)} ֏ · ${S.owed.length}</span>`:''}${bankBox()}${fileBox('ev'+ow.event_id,'Վճարման կտրոն')}${btn('Վճարել','payev:'+ow.event_id,'on',!files['ev'+ow.event_id])}</div>`;
+  if(owedPop&&ow)return `<div class="card">${head('Վճարման ենթակա գումար','close:o')}<b>${esc(ow.title)} — ${ow.price} ֏</b>${S.owed.length>1?`<span class="sub">Ընդհանուր՝ ${S.owed.reduce((a,o)=>a+o.price,0)} ֏ · ${S.owed.length}</span>`:''}${bankBox(ow.bank)}${fileBox('ev'+ow.event_id,'Վճարման կտրոն')}${btn('Վճարել','payev:'+ow.event_id,'on',!files['ev'+ow.event_id])}</div>`;
   if(staff)return '';
   const m=[0,1,2].map(i=>addM(S.month,i)).find(x=>!ms(x));
   if(monthPop&&m)return `<div class="card">${head(mname(m)+' · ներկայություն','close:m')}<b>${S.fee} ֏</b>${bankBox()}${fileBox('m'+m,'Վճարման կտրոն')}${memGroups(S.me).length>1?`<b>Ո՞ր խմբի պարապմունքներին եք մասնակցելու</b><div class="chips">${memGroups(S.me).map(g=>btn(esc(group(g)),'pgs:'+g,(pgs||[S.me.group_id]).includes(g)?'on':'')).join('')}</div>`:''}<div class="row">${btn('Ներկա','pay:'+m,'on',ro()||!files['m'+m])}${btn('Բացակա','abs:'+m,'red',ro())}</div></div>`;
@@ -521,6 +529,8 @@ document.addEventListener('click',e=>{
   else if(a==='sm')sm=addM(sm||S.month,id);
   else if(a==='evm')evm=addM(evm||S.month,id);
   else if(a==='showadd')showAdd=true;
+  else if(a==='rphdel'){setRoomPhoto(null);return}
+  else if(a==='shopadd')shopAdd=true;
   else if(a==='welc'){if(ro())welcomeOff=true;else return call('welcomed',{})}
   else if(a==='abs')return send('month',{month:x,present:false},null);
   else if(a==='pay')return send('month',{month:x,present:true,groups:memGroups(S.me).length>1?(pgs||[S.me.group_id]):null},'m'+x);
@@ -566,7 +576,7 @@ document.addEventListener('click',e=>{
   else if(a==='delProd')return confirm('Հեռացնե՞լ ապրանքը')&&call('delProduct',{product_id:id});
   else if(a==='addProd'){
     if(!form.pname&&!form.pdescr&&!form.pprice&&!form.psizes&&!files.pimg)return alert('Լրացրեք առնվազն մեկ դաշտ');
-    return send('addProduct',{name:form.pname,sizes:form.psizes,descr:form.pdescr,price:form.pprice},'pimg').then(ok=>{if(ok){clear('p');render()}})}
+    return send('addProduct',{name:form.pname,sizes:form.psizes,descr:form.pdescr,price:form.pprice},'pimg').then(ok=>{if(ok){clear('p');shopAdd=false;render()}})}
   else if(a==='addEvent'){
     const d=evData('n_');if(!d)return;
     return call('addEvent',d).then(()=>{clear('n_');showAdd=false;render()})}
