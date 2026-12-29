@@ -99,13 +99,13 @@ nav button{background:transparent;color:#a9cbbd}nav button.on{color:var(--gold)}
 b[style*="color:#c0392b"]{color:#ff9b8c!important}
 /* ---- home launcher ---- */
 body.home{padding-bottom:0}body.home header{padding-bottom:6px}
-.home-g{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;align-content:center;min-height:calc(100dvh - 90px);padding:8px 10px 24px}
+.home-g{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:18px 0;height:calc(100dvh - 80px);padding:0 6px 16px;overflow:hidden;--s:min(25vw,calc((100dvh - 130px) / var(--rows) - 52px))}
 .tile{background:none!important;border:0!important;min-height:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--tx);font-size:15px;position:relative}
-.tile:last-child:nth-child(odd){grid-column:1/-1}
-.tile .ti{width:min(38vw,150px);aspect-ratio:1;border-radius:32px;display:flex;align-items:center;justify-content:center;color:var(--gold);box-shadow:0 14px 22px rgba(0,0,0,.45),inset 0 3px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.28);background:linear-gradient(160deg,#69d397,#3a9a6c)}
+.tile{flex:0 0 33.33%;max-width:33.33%;font-size:12px;gap:8px;padding:0 4px;letter-spacing:-.2px}
+.tile .ti{width:var(--s);height:var(--s);border-radius:calc(var(--s) * .26);display:flex;align-items:center;justify-content:center;color:var(--gold);box-shadow:0 14px 22px rgba(0,0,0,.45),inset 0 3px 3px rgba(255,255,255,.35),inset 0 -8px 12px rgba(0,0,0,.28);background:linear-gradient(160deg,#69d397,#3a9a6c)}
 .tile.t1 .ti{background:linear-gradient(160deg,#3f9d92,#236f68)}.tile.t3 .ti{background:linear-gradient(160deg,#3f9d92,#236f68)}
 .tile .ti svg{width:46%;height:46%;stroke-width:1.6;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
-.tile .bdg{position:absolute;top:-6px;right:calc(50% - min(19vw,75px) - 4px);min-width:26px;height:26px;font-size:14px}
+.tile .bdg{position:absolute;top:-6px;right:calc(50% - var(--s) / 2 - 6px);min-width:22px;height:22px;font-size:12px}
 header .hb{min-height:40px;width:40px;padding:0;font-size:24px;margin-right:6px;flex:0 0 40px}
 #title.in:before{display:none}
 </style></head><body>
@@ -532,7 +532,8 @@ function popup(){
 }
 
 function homeView(){
-  return `<div class="home-g">`+Object.entries(NAMES).filter(([k])=>k!=='sum'||staff).map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${v}</button>`).join('')+`</div>`;
+  const L=Object.entries(NAMES).filter(([k])=>k!=='sum'||staff);
+  return `<div class="home-g" style="--rows:${Math.ceil(L.length/3)}">`+L.map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${v}</button>`).join('')+`</div>`;
 }
 function render(){
   $('swap').innerHTML=$('nav').innerHTML=$('pop').innerHTML='';
@@ -545,7 +546,7 @@ function render(){
   if(tab==='sum'&&!staff)tab='home';
   const home=tab==='home'&&!settings;document.body.classList.toggle('home',home);
   $('title').className=home?'':'in';
-  $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'Harqfolk':NAMES[tab][1]);
+  $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'ՀԱՐՔ':NAMES[tab][1]);
   if(home){$('main').innerHTML=homeView();$('pop').innerHTML=popup();badge();return}
   $('main').innerHTML=settings?setView():(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView,chat:chatView,sum:sumView}[tab]()+(staff&&['ev','shop'].includes(tab)?staffExtra():'');
   $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='sum'||staff).map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span>${v}`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
