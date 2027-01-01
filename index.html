@@ -252,7 +252,7 @@ function attView(){
       return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small class="${cs.filter(x=>timeOf(x)===t).every(x=>x.cancelled)?'cx':''}">${t}</small>`).join('')}</button>`});
   h+=list.filter(c=>c.class_date===cur).map(classCard).join('');
   h+='</div>';
-  return h+(staff?'':[0,1,2].map(i=>monthCard(addM(S.month,i))).join(''));
+  return h+(staff?'':monthCard(S.month)+(shown.moreM?[1,2].map(i=>monthCard(addM(S.month,i))).join(''):btn('Հաջորդ ամիսներ','show:moreM','tot')));
 }
 
 /* ---------- Միջոցառումներ ---------- */
