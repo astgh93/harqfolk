@@ -353,11 +353,17 @@ function ordView(){
   const all=S.ordersAll.filter(o=>pn(o.product_id));
   return S.products.map(p=>{
     const os=all.filter(o=>o.product_id===p.id);if(!os.length)return '';
-    const cnt=(l,st)=>l.filter(o=>o.status===st).length,sz=[...new Set(os.map(o=>o.size||''))].sort();
-    return `<div class="card"><b>${esc(p.name||'—')}</b><span class="sub">Ընդամենը՝ ${os.length} · Մատակարարից պատվիրված՝ ${cnt(os,'ordered')+cnt(os,'delivered')} · Հանձնված՝ ${cnt(os,'delivered')}</span>`
-     +sz.map(z=>{const l=os.filter(o=>(o.size||'')===z),k='os'+p.id+'_'+z,np=cnt(l,'pending');
-       return btn(`${z?esc(z):'—'} · ${l.length} · պատվիրված ${cnt(l,'ordered')+cnt(l,'delivered')} · հանձնված ${cnt(l,'delivered')} ${shown[k]?'▴':'▾'}`,'show:'+k,'tot')
-        +(shown[k]?(np?btn(`Պատվիրել մատակարարից (${np})`,'ordall:'+p.id+':'+z,'on'):'')+l.map(o=>`<div class="row"><span>${esc(o.members?.full_name||'')}</span><span class="row">${o.receipt_id?btn('Կտրոն','rc:'+o.receipt_id,'rcb'):''}${btn(ST[o.status]||ST.pending,'ordst:'+o.id+':'+(NX[o.status]||'ordered'),o.status==='delivered'?'on':'')}</span></div>`).join(''):'')}).join('')+'</div>'}).join('')||'<div class="card"><span class="sub">—</span></div>';
+    const sz=[...new Set(os.map(o=>o.size||''))].sort();
+    const row=(st,label)=>{
+      const l=os.filter(o=>o.status===st),k='os'+p.id+st,g={};
+      l.forEach(o=>{const key=(o.members?.full_name||'')+'|'+(o.size||'');(g[key]??={n:o.members?.full_name||'',z:o.size||'',ids:[],rc:o.receipt_id}).ids.push(o.id)});
+      return btn(`${label} - ${l.length} հատ ${shown[k]?'▴':'▾'}`,'show:'+k,'tot')
+       +(shown[k]?`<div class="card" style="background:#f4f2e9">`+(st==='pending'&&l.length?btn(`Նշել որպես պատվիրված (${l.length})`,'ordids:'+l.map(o=>o.id).join(',')+':ordered','on'):'')
+        +(Object.values(g).map(x=>`<div class="row"><span>${esc(x.n)}<br><span class="sub">${x.z?esc(x.z)+' · ':''}${x.ids.length} հատ</span></span><span class="row" style="flex:0 0 auto">${x.rc?btn('Կտրոն','rc:'+x.rc,'rcb'):''}${st!=='delivered'?btn('Հանձնված','ordids:'+x.ids.join(',')+':delivered','rcb'):btn('✓ Հանձնված','ordids:'+x.ids.join(',')+':ordered','rcb on')}</span></div>`).join('')||'<span class="sub">—</span>')+'</div>':'');
+    };
+    return `<div class="card">${p.image_url?`<img class="pic" src="${esc(p.image_url)}" alt="">`:PH}<b>${esc(p.name||'—')}</b>`
+     +`<span class="sub">${sz.length===1&&!sz[0]?os.length+' հատ':sz.map(z=>(z||'—')+' - '+os.filter(o=>(o.size||'')===z).length+' հատ').join(' · ')}</span>`
+     +row('pending','Գրանցված պատվեր')+row('ordered','Պատվիրված')+row('delivered','Հանձնված')+'</div>'}).join('')||'<div class="card"><span class="sub">—</span></div>';
 }
 
 /* ---------- Մասնակիցներ ---------- */
@@ -667,6 +673,7 @@ document.addEventListener('click',e=>{
   else if(a==='shp')shopOpen=id||null;
   else if(a==='mc'&&false){}
   else if(a==='saveAbout')return call('saveAbout',{text:fval('about','')}).then(()=>{delete form.about;render()});
+  else if(a==='ordids')return call('setOrder',{order_ids:x.split(',').map(Number),status:y});
   else if(a==='ordst')return call('setOrder',{order_id:id,status:y});
   else if(a==='ordall'){const i=rest.indexOf(':'),pid=+rest.slice(0,i),z=rest.slice(i+1);return confirm('Նշե՞լ որպես մատակարարից պատվիրված')&&call('setOrders',{product_id:pid,size:z,status:'ordered'})}
   else if(a==='rc'){rvId=id;return call('rcpt',{receipt_id:id})}
