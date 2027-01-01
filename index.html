@@ -123,7 +123,7 @@ label.up{display:block;text-align:center;padding:14px;border-radius:14px;backgro
 .gvm{flex:1;min-height:0;display:flex;align-items:center}.gvm img{flex:1;min-width:0;max-height:100%;object-fit:contain}.gvm button{flex:0 0 40px;background:transparent;border:0;color:#fff;font-size:34px}
 #rvc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}#rvc img{max-width:100%;max-height:100%}#rvc iframe{width:100%;height:100%;border:0;background:#fff}
 .fsec{display:flex;flex-direction:column;gap:6px;text-align:left;align-items:stretch}
-</style></head><body>
+.cls small.cx{position:relative;color:#ff6a5e;font-weight:800}.cls small.cx::after{content:'✕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;line-height:1;color:#ff3b30;font-weight:900;text-shadow:0 0 3px #000}.ch-emo{display:none;flex-wrap:wrap;max-height:190px;overflow:auto;padding:6px;background:#f4f2e9;border-top:1px solid #cfe6d7}.ch-emo.on{display:flex}.ch-emo button{flex:0 0 12.5%;border:0;background:none;font-size:26px;min-height:42px;padding:0}.ch-in .ch-emo button{width:auto}#chemo{background:#12332e}</style></head><body>
 <header><span id="title">Harqfolk</span><span id="swap"></span></header>
 <main id="main"></main><div id="chatui"></div><div id="viewer"><button data-act="vclose">✕</button><img alt="" data-act="vclose"></div><div id="gv"><div class="gvb"><span id="gvn"></span><span><button data-act="gvdl" aria-label="⬇">⬇</button><button id="gvdel" data-act="gvdel" aria-label="🗑">🗑</button><button data-act="gvx" aria-label="✕">✕</button></span></div><div class="gvm"><button data-act="gvp">‹</button><img id="gvimg" alt=""><button data-act="gvn">›</button></div></div><div id="rview"><div class="gvb"><button data-act="rvrej" class="red">Մերժել</button><button data-act="rvx" aria-label="✕">✕</button></div><div id="rvc"></div></div><div id="pop"></div><nav id="nav"></nav>
 <script>
@@ -134,7 +134,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const MONTHS=['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայիս','Հունիս','Հուլիս','Օգոստոս','Սեպտեմբեր','Հոկտեմբեր','Նոյեմբեր','Դեկտեմբեր'];
 const WD=['Երկուշաբթի','Երեքշաբթի','Չորեքշաբթի','Հինգշաբթի','Ուրբաթ','Շաբաթ','Կիրակի'];
 const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),ord:svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),gal:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),fin:svg('<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/>'),set:svg('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>')};
+const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),ord:svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),gal:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),fin:svg('<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/>'),set:svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')};
 const NAMES={chat:['','Զրուցարան'],mem:['','Հարքեցիներ'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],ord:['','Պատվերներ'],gal:['','Տեսադարան'],fin:['','Ֆինանսներ']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
 let S,tab='home',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',shopOpen=null,albums=null,album=null,galD=null,galAddF=false,galBusy=0,gvI=-1,F=null,finSec=null,rvId=0,trOpen=false,showAdd=false,copied=false,busy=false,found=[],memList=null;
@@ -208,7 +208,7 @@ function classCard(c){
     if(info&&info.class_id===c.id)h+=`<b>Ներկա (${info.yes.length})</b><span class="sub">${info.yes.map(esc).join(', ')}</span><b>Բացակա (${info.no.length})</b><span class="sub">${info.no.map(esc).join(', ')}</span>`;
   }else{
     const v=mine(c.id);
-    h+=`<div class="row">${btn('Ներկա','yes:'+c.id,v===true?'on':'',past||c.cancelled||!paid(m)||ro())}${btn('Բացակա','no:'+c.id,'red '+(v===false?'on':''),past||c.cancelled||ro())}</div>`;
+    h+=`<div class="row">${btn('Ներկա','yes:'+c.id,v===true?'on':'',past||c.cancelled||ro())}${btn('Բացակա','no:'+c.id,'red '+(v===false?'on':''),past||c.cancelled||ro())}</div>`;
   }
   return h+'</div>';
 }
@@ -228,7 +228,7 @@ function staffAtt(){
   let h=`<div class="card"><div class="row">${btn('‹','attm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','attm:1','nv',m>=addM(S.month,2))}</div>`
    +grid(m,(iso,d)=>{
       const cs=list.filter(x=>x.class_date===iso);if(!cs.length)return `<button disabled>${d}</button>`;
-      return `<button class="cls ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small>${t}${cs.filter(x=>timeOf(x)===t).every(x=>x.cancelled)?' <b style="color:#c0392b">✕</b>':''}</small>`).join('')}</button>`})+'</div>';
+      return `<button class="cls ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small class="${cs.filter(x=>timeOf(x)===t).every(x=>x.cancelled)?'cx':''}">${t}</small>`).join('')}</button>`})+'</div>';
   const cs=cur?list.filter(c=>c.class_date===cur):[];
   if(cur&&cs.length){
     h+=cs.map(c=>{const open=info&&info.class_id===c.id;
@@ -249,7 +249,7 @@ function attView(){
    +grid(m,(iso,d)=>{
       const cs=list.filter(x=>x.class_date===iso);if(!cs.length)return `<button disabled>${d}</button>`;
       const v=staff?undefined:mine(cs[0].id);
-      return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small>${t}${cs.filter(x=>timeOf(x)===t).every(x=>x.cancelled)?' <b style="color:#c0392b">✕</b>':''}</small>`).join('')}</button>`});
+      return `<button class="cls ${v===true?'yes':v===false?'no':''} ${cur===iso?'sel':''}" data-act="cls:${iso}">${d}${[...new Set(cs.map(timeOf).filter(Boolean))].sort().map(t=>`<small class="${cs.filter(x=>timeOf(x)===t).every(x=>x.cancelled)?'cx':''}">${t}</small>`).join('')}</button>`});
   h+=list.filter(c=>c.class_date===cur).map(classCard).join('');
   h+='</div>';
   return h+(staff?'':[0,1,2].map(i=>monthCard(addM(S.month,i))).join(''));
@@ -443,7 +443,7 @@ async function openRoom(r){
   chatOpen=true;const n=r===0?'Հիմնական խումբ':roomName(r);
   CH={room:r,name:n,msgs:[],pend:[],more:false,reply:null,imgs:[],fresh:false,loading:false,sel:null};
   document.body.style.overflow='hidden';
-  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span id="chav">${avHtml(n,(roomList.find(z=>z.id===r)||{}).photo,38)}</span><span style="flex:1">${esc(n)}</span>${adm()?`<label class="rph" style="flex:0 0 auto;padding:6px 10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<input type="file" accept="image/*" id="rphoto" style="display:none"></label>${(roomList.find(z=>z.id===r)||{}).photo?'<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>':''}`:''}</div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
+  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span id="chav">${avHtml(n,(roomList.find(z=>z.id===r)||{}).photo,38)}</span><span style="flex:1">${esc(n)}</span>${adm()?`<label class="rph" style="flex:0 0 auto;padding:6px 10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<input type="file" accept="image/*" id="rphoto" style="display:none"></label>${(roomList.find(z=>z.id===r)||{}).photo?'<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>':''}`:''}</div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div id="chemo" class="ch-emo"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><button data-act="chemo" aria-label="😊" style="font-size:24px">😊</button><textarea id="chtext" rows="1" enterkeyhint="send"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
   $('chatui').classList.add('on');fitChat();
   try{tg.BackButton.show();tg.BackButton.onClick(closeRoom)}catch(e){}
   try{const j=await capi('chat',{room:r});CH.msgs=j.chat.messages;CH.more=j.chat.more;drawMsgs('bottom')}catch(e){alert(e.message)}
@@ -501,12 +501,16 @@ document.addEventListener('change',e=>{
   for(const f of e.target.files)CH.imgs.push({file:f,url:URL.createObjectURL(f)});e.target.value='';drawBars();
 });
 document.addEventListener('input',e=>{if(e.target.id==='chtext'){e.target.style.height='auto';e.target.style.height=Math.min(120,e.target.scrollHeight)+'px'}});
+document.addEventListener('keydown',e=>{if(e.target.id==='chtext'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();chatSend()}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#chsend'))e.preventDefault()});
 document.addEventListener('scroll',e=>{if(e.target.id==='chlist'){const el=e.target;if(el.scrollTop<60)olderChat();if(el.scrollHeight-el.scrollTop-el.clientHeight<140){CH.fresh=false;$('chdown').style.display='none'}}},true);
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#chlist')){const el=$('chlist');if(el&&CH&&CH.stick)el.scrollTop=el.scrollHeight}},true);
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(chatOpen){fitChat();const el=$('chlist');if(el)el.scrollTop=el.scrollHeight}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){chatOpen?pollChat():loadRooms()}});
+const CHEMO='😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 😉 😍 🥰 😘 😋 😎 🤩 🥳 😏 😌 😔 😢 😭 😡 😱 😴 🤔 🙄 😬 🤗 🤝 👍 👎 👏 🙌 🙏 💪 👌 ✌️ 🤞 👋 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 ✨ 🔥 🎉 🎊 🎁 🎂 🎶 🎵 💃 🕺 👯 🌹 🌸 🌞 ⭐ 🇦🇲 🦅 🏔 ☕ 🍷 🍰'.split(' ');
 function chatAct(a,id,x){
+  if(a==='chemo'&&CH){const el=$('chemo');el.classList.toggle('on');if(!el.innerHTML)el.innerHTML=CHEMO.map(e=>`<button data-act="chemi" data-e="${e}">${e}</button>`).join('');return true}
+  if(a==='chemi'&&CH){const t=$('chtext'),p=t.selectionStart??t.value.length;t.value=t.value.slice(0,p)+x.dataset.e+t.value.slice(t.selectionEnd??p);t.selectionStart=t.selectionEnd=p+x.dataset.e.length;return true}
   if(a==='room'){openRoom(id);return true}
   if(a==='chback'){closeRoom();return true}
   if(!CH&&a!=='vclose')return false;
@@ -731,7 +735,9 @@ document.addEventListener('click',e=>{
   else if(a==='register'){
     if(!form.name||!form.phone||!form.group)return alert('Լրացրեք անունը, հեռախոսահամարը և սերունդը');
     return call('register',{full_name:form.name,phone:form.phone,group_id:+form.group})}
-  else if(a==='yes'||a==='no')return call('attend',{class_id:id,present:a==='yes'});
+  else if(a==='yes'||a==='no'){
+    if(a==='yes'){const c=S.classes.find(z=>z.id===id),m=c&&monthOfClass(c);if(m&&!paid(m)){open[m]=true;render();document.querySelector(`[data-act="mo:${m}"]`)?.scrollIntoView({block:'center'});return}}
+    return call('attend',{class_id:id,present:a==='yes'})}
   else if(a==='join')return send('join',{event_id:id},'ev'+id);
   else if(a==='payev')return send('payEvent',{event_id:id},'ev'+id);
   else if(a==='creq')return confirm('Ուղարկե՞լ չեղարկման հայտ')&&call('cancelReq',{event_id:id});
