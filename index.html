@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harqfolk</title>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ՀԱՐՔ</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--g:#4d7c5a;--gl:#e4ebd8;--bd:#c7d5ba;--tx:#27382d;--mu:#667a66;--sand:#ead9a4;--brn:#8a6a4a;--navy:#34495e}
@@ -124,7 +124,7 @@ label.up{display:block;text-align:center;padding:14px;border-radius:14px;backgro
 #rvc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}#rvc img{max-width:100%;max-height:100%}#rvc iframe{width:100%;height:100%;border:0;background:#fff}
 .fsec{display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;align-items:stretch;aspect-ratio:1;padding:10px;margin:0;font-size:12px}.fsec b{font-size:13px}.fsec .row{gap:4px}
 .cls small.cx{position:relative;color:#ff6a5e;font-weight:800}.cls small.cx::after{content:'✕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;line-height:1;color:#ff3b30;font-weight:900;text-shadow:0 0 3px #000}.ch-emo{display:none;flex-wrap:wrap;max-height:190px;overflow:auto;padding:6px;background:#f4f2e9;border-top:1px solid #cfe6d7}.ch-emo.on{display:flex}.ch-emo button{flex:0 0 12.5%;border:0;background:none;font-size:26px;min-height:42px;padding:0}.ch-in .ch-emo button{width:auto}#chemo{background:#12332e}.rcb{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:32px!important;padding:3px 10px!important;font-size:13px!important}.row>span{min-width:0;overflow-wrap:anywhere}.ttl{font-size:15px;font-weight:800;color:#e6c673;letter-spacing:.3px;padding-bottom:3px;border-bottom:1px solid rgba(230,198,115,.35);margin-bottom:4px;display:block}.fsec.ctr{align-items:center;text-align:center}.fsec.ctr .ttl{border:0;text-align:center}.big{font-size:22px;font-weight:800;text-align:center}.dl{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}.dl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.dl button{flex:0 0 26px;width:26px;min-height:26px;padding:0;border:0;background:none;color:#e9897f}</style></head><body>
-<header><span id="title">Harqfolk</span><span id="swap"></span></header>
+<header><span id="title">ՀԱՐՔ</span><span id="swap"></span></header>
 <main id="main"></main><div id="chatui"></div><div id="viewer"><button data-act="vclose">✕</button><img alt="" data-act="vclose"></div><div id="gv"><div class="gvb"><span id="gvn"></span><span><button data-act="gvdl" aria-label="⬇">⬇</button><button id="gvdel" data-act="gvdel" aria-label="🗑">🗑</button><button data-act="gvx" aria-label="✕">✕</button></span></div><div class="gvm"><button data-act="gvp">‹</button><img id="gvimg" alt=""><button data-act="gvn">›</button></div></div><div id="rview"><div class="gvb"><button data-act="rvrej" class="red">Մերժել</button><button data-act="rvx" aria-label="✕">✕</button></div><div id="rvc"></div></div><div id="pop"></div><nav id="nav"></nav>
 <script>
 const API='https://tchudtzuawuokseukihz.supabase.co/functions/v1/swift-processor';
@@ -633,7 +633,7 @@ function staffExtra(){
 function popup(){
   if(settings||!S.classes)return '';
   const head=(t,x)=>`<div class="row"><b style="font-size:20px">${t}</b><button data-act="${x}" aria-label="Փակել" style="flex:0 0 48px;border:0">×</button></div>`;
-  if(!staff&&S.welcome&&(ro()?!welcomeOff:!S.me.welcomed))return `<div class="card"><b style="font-size:20px">Harqfolk</b><span class="pre">${esc(S.welcome)}</span>${btn('Շարունակել','welc','on')}</div>`;
+  if(!staff&&S.welcome&&(ro()?!welcomeOff:!S.me.welcomed))return `<div class="card"><b style="font-size:20px">ՀԱՐՔ</b><span class="pre">${esc(S.welcome)}</span>${btn('Շարունակել','welc','on')}</div>`;
   const ow=(S.owed||[])[0];
   if(owedPop&&ow)return `<div class="card">${head('Վճարման ենթակա գումար','close:o')}<b>${esc(ow.title)} — ${ow.price} ֏</b>${S.owed.length>1?`<span class="sub">Ընդհանուր՝ ${S.owed.reduce((a,o)=>a+o.price,0)} ֏ · ${S.owed.length}</span>`:''}${bankBox(ow.bank)}${fileBox('ev'+ow.event_id,'Վճարման կտրոն')}${btn('Վճարել','payev:'+ow.event_id,'on',!files['ev'+ow.event_id])}</div>`;
   if(staff)return '';
