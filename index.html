@@ -165,7 +165,7 @@ async function send(action,data,key){
 
 const fileBox=(key,label)=>`<label>${label}<input type="file" accept="image/*,application/pdf" data-file="${key}">${files[key]?`<span class="sub">✓ ${esc(files[key].name)}</span>`:''}</label>`;
 const btn=(text,act,cls='',off=false)=>`<button class="${cls}" data-act="${act}" ${off?'disabled':''}>${text}</button>`;
-const ro=()=>S.me.role==='head';
+const ro=()=>S.me.role==='head',adm=()=>S.me.role!=='member';
 const ms=m=>S.months.find(x=>x.month===m);
 const paid=m=>!!ms(m)?.receipt_id;
 const mine=id=>S.attendance.find(a=>a.class_id===id)?.present;
@@ -189,7 +189,7 @@ function classCard(c){
   const past=c.class_date<S.today,m=monthOfClass(c);
   let h=`<div class="card" style="background:#eef2e3"><div class="row"><b>${staff?group(c.group_id)+' · ':''}${clsTitle(c)}</b><span class="sub" style="text-align:right">Ներկա ${c.yes} · Բացակա ${c.no}</span></div>`;
   if(c.cancelled)h+=`<b style="color:#c0392b">Չեղարկված է</b>`;
-  if(ro()&&staff&&!past)h+=btn(c.cancelled?'Վերականգնել պարապմունքը':'Չեղարկել պարապմունքը','cancel:'+c.id+':'+(c.cancelled?0:1),c.cancelled?'on':'red');
+  if(adm()&&staff&&!past)h+=btn(c.cancelled?'Վերականգնել պարապմունքը':'Չեղարկել պարապմունքը','cancel:'+c.id+':'+(c.cancelled?0:1),c.cancelled?'on':'red');
   if(staff){
     h+=btn('Ցուցակ','info:'+c.id);
     if(info&&info.class_id===c.id)h+=`<b>Ներկա (${info.yes.length})</b><span class="sub">${info.yes.map(esc).join(', ')}</span><b>Բացակա (${info.no.length})</b><span class="sub">${info.no.map(esc).join(', ')}</span>`;
@@ -249,7 +249,7 @@ function evView(){
   const m=evm||S.month,evs=S.events.filter(e=>e.approved),dated=iso=>evs.filter(e=>(staff||seeEv(e))&&local(e.starts_at).slice(0,10)===iso);
   const pend=S.events.filter(e=>!e.approved);
   const add=!staff?'':showAdd?`<div class="card">${evForm('n_')}${btn('Ավելացնել','addEvent','on')}</div>`:`<button data-act="showadd" class="on">+ Ավելացնել միջոցառում</button>`;
-  const pendCards=pend.map(e=>S.me.role==='head'&&staff
+  const pendCards=pend.map(e=>staff
     ?`<div class="card" style="border:2px dashed #e0a100"><b>Սպասում է հաստատման</b>${evForm('e'+e.id+'_')}<div class="row">${btn('Հաստատել','saveEv:'+e.id,'on')}${btn('Ջնջել','delEv:'+e.id,'red')}</div></div>`
     :`<div class="card" style="border:2px dashed #e0a100"><b>${e.icon||'🎉'} ${esc(e.title)}</b><span class="sub">Սպասում է ղեկավարի հաստատման</span>${e.created_by===S.me.id?btn('Ջնջել','delEv:'+e.id,'red'):''}</div>`).join('');
   return pendCards+`<div class="card"><div class="row">${btn('‹','evm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','evm:1','nv',m>=addM(S.month,2))}</div>`
@@ -313,7 +313,7 @@ function memView(){
   if(!memList)return '<div class="card"><span class="sub">…</span></div>';
   const q=(form.msearch||'').toLowerCase(),mg=form.mgroup||'',l=memList.filter(m=>m.full_name.toLowerCase().includes(q)&&(mg===''||memGroups(m).includes(+mg)));
   return `<div class="card"><input data-form="msearch" value="${esc(form.msearch)}"><select data-form="mgroup"><option value="">Բոլորը</option><option value="0" ${mg==='0'?'selected':''}>Հիմնական խումբ</option>${S.groups.map(g=>`<option value="${g.id}" ${mg==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select><span class="sub">${l.length}</span></div>`
-   +`<div class="card">`+l.map(m=>`<div class="col"><div class="row" ${ro()?`data-act="mc:${m.id}"`:''}>${m.photo_url?`<img class="av" loading="lazy" src="${esc(m.photo_url)}" alt="">`:`<span class="av">${esc(m.full_name.slice(0,1))}</span>`}<span><b>${esc(m.full_name)}</b><br><span class="sub">${m.role&&m.role!=='member'?`<b>${ROLES[m.role]}</b> · `:''}${memGroups(m).map(g=>esc(group(g))).join(' · ')}${m.phone?' · '+esc(m.phone):''}${staff&&debtOf(m.id)?` · <b style="color:#c0392b">Պարտք՝ ${debtOf(m.id)} ֏</b>`:''}</span></span></div>${ro()&&mcard===m.id?memCard(m):''}</div>`).join('')+'</div>';
+   +`<div class="card">`+l.map(m=>`<div class="col"><div class="row" ${adm()?`data-act="mc:${m.id}"`:''}>${m.photo_url?`<img class="av" loading="lazy" src="${esc(m.photo_url)}" alt="">`:`<span class="av">${esc(m.full_name.slice(0,1))}</span>`}<span><b>${esc(m.full_name)}</b><br><span class="sub">${m.role&&m.role!=='member'?`<b>${ROLES[m.role]}</b> · `:''}${memGroups(m).map(g=>esc(group(g))).join(' · ')}${m.phone?' · '+esc(m.phone):''}${staff&&debtOf(m.id)?` · <b style="color:#c0392b">Պարտք՝ ${debtOf(m.id)} ֏</b>`:''}</span></span></div>${ro()&&mcard===m.id?memCard(m):''}</div>`).join('')+'</div>';
 }
 
 /* ---------- Զրույց ---------- */
@@ -384,7 +384,7 @@ async function openRoom(r){
   chatOpen=true;const n=r===0?'Հիմնական խումբ':roomName(r);
   CH={room:r,name:n,msgs:[],pend:[],more:false,reply:null,imgs:[],fresh:false,loading:false,sel:null};
   document.body.style.overflow='hidden';
-  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span id="chav">${avHtml(n,(roomList.find(z=>z.id===r)||{}).photo,38)}</span><span style="flex:1">${esc(n)}</span>${S.me.role==='head'?`<label class="rph" style="flex:0 0 auto;padding:6px 10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<input type="file" accept="image/*" id="rphoto" style="display:none"></label>${(roomList.find(z=>z.id===r)||{}).photo?'<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>':''}`:''}</div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
+  $('chatui').innerHTML=`<div class="ch-h"><button data-act="chback">‹</button><span id="chav">${avHtml(n,(roomList.find(z=>z.id===r)||{}).photo,38)}</span><span style="flex:1">${esc(n)}</span>${adm()?`<label class="rph" style="flex:0 0 auto;padding:6px 10px">${svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}<input type="file" accept="image/*" id="rphoto" style="display:none"></label>${(roomList.find(z=>z.id===r)||{}).photo?'<button data-act="rphdel" style="flex:0 0 auto;padding:6px 10px">✕</button>':''}`:''}</div><div class="ch-list" id="chlist"></div><button id="chdown" class="on" data-act="chdown">${svg('<path d="M6 9l6 6 6-6"/>')}</button><div id="chbars"></div><div class="ch-in"><label>${CLIP}<input type="file" id="chfile" accept="image/*" multiple></label><textarea id="chtext" rows="1"></textarea><button id="chsend" data-act="chsend">${SEND}</button></div>`;
   $('chatui').classList.add('on');fitChat();
   try{tg.BackButton.show();tg.BackButton.onClick(closeRoom)}catch(e){}
   try{const j=await capi('chat',{room:r});CH.msgs=j.chat.messages;CH.more=j.chat.more;drawMsgs('bottom')}catch(e){alert(e.message)}
@@ -469,7 +469,7 @@ function chatAct(a,id,x){
 let sdi=0;
 const nameList=(t,l)=>`<div class="card" style="background:#f4f2e9"><b>${t} (${l.length})</b>${l.length?l.map(n=>`<span>${esc(n)}</span>`).join(''):'<span class="sub">—</span>'}</div>`;
 function sumView(){
-  const head=S.me.role==='head',ev=S.events.filter(e=>e.approved),m=sm||S.month,by=S.byGroup?.[m]||{};
+  const head=adm(),ev=S.events.filter(e=>e.approved),m=sm||S.month,by=S.byGroup?.[m]||{};
   const gl=Object.keys(by).map(Number).filter(g=>by[g].yes>0).sort((a,b)=>a-b);
   let h=`<div class="card"><div class="row">${btn('‹','sm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','sm:1','nv',m>=addM(S.month,2))}</div>`+(gl.map(g=>`<div class="row"><span>${esc(group(g))}</span><span style="text-align:right">${by[g].yes} մասնակից</span></div>`).join('')||'<span class="sub">—</span>')+(S.pending.length?`<div class="row"><span>Սպասում են</span><span style="text-align:right">${S.pending.length}</span></div>`:'')+'</div>';
   const dates=[...new Set(S.classes.filter(c=>c.class_date>=S.today).map(c=>c.class_date))].sort();
@@ -544,7 +544,7 @@ function render(){
     const u=tg?.initDataUnsafe?.user;if(form.name===undefined&&u)form.name=[u.first_name,u.last_name].filter(Boolean).join(' ');
     $('main').innerHTML=`<div class="card"><label>Անուն Ազգանուն<input data-form="name" value="${esc(form.name)}"></label><label>Հեռախոսահամար<input type="tel" data-form="phone" value="${esc(form.phone)}"></label><label>Սերունդ<select data-form="group"><option value=""></option>${S.groups.map(g=>`<option value="${g.id}" ${form.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${btn('Գրանցվել','register','on')}</div>`;return}
   if(!S.me.approved){$('main').innerHTML=`<div class="card"><b>${esc(S.me.full_name)}</b><span>Սպասում է հաստատման</span>${btn('Թարմացնել','reload')}</div>`;return}
-  if(S.me.role==='member'){staff=false;settings=false}else{if(!seeded){seeded=true;staff=true}$('swap').innerHTML=(staff&&S.me.role==='head'?btn(ICO.set,'set'):'')+btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap')}
+  if(S.me.role==='member'){staff=false;settings=false}else{if(!seeded){seeded=true;staff=true}$('swap').innerHTML=(staff?btn(ICO.set,'set'):'')+btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap')}
   if(tab==='sum'&&!staff)tab='home';
   const home=tab==='home'&&!settings;document.body.classList.toggle('home',home);
   $('title').className=home?'':'in';
@@ -655,7 +655,7 @@ document.addEventListener('change',e=>{
   if(fk&&/^(rgroup|rday|group|mgroup)$/.test(fk))render();
   if(fk==='mrole'){const m=memList.find(z=>z.id===mcard);if(m&&e.target.value!==(m.role||'member')){
     const self=m.id===S.me.id,v=e.target.value;
-    if(self&&v!=='head'&&!confirm('Դուք կկորցնեք ղեկավարի իրավունքները։ Շարունակե՞լ'))return render();
+    if(self&&v==='member'&&!confirm('Դուք կկորցնեք ղեկավարի իրավունքները։ Շարունակե՞լ'))return render();
     call('role',{member_id:m.id,role:v}).then(()=>self?call('state'):0)}}
   if(fk==='mprim'){const m=memList.find(z=>z.id===mcard);if(m)call('setGroups',{member_id:m.id,group_id:+e.target.value,extra:(m.extra_groups||[]).filter(z=>z!==+e.target.value),in_main:m.in_main})}
 });
