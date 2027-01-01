@@ -542,7 +542,7 @@ function galView(){
   }
   const a=(albums||[]).find(x=>x.id===album),ph=galD?.photos||[];
   return `<div class="row">${btn('‹','albc','nv')}<b style="flex:1">${esc(a?.name||'')}</b>${staff?btn('✕','albdel:'+album,'red nv'):''}</div>`
-   +`<label class="up">${galBusy?'…'+galBusy:'+'}<input type="file" accept="image/*" multiple hidden data-galup="1"></label>`
+   +`<label class="up">${galBusy?'Բեռնվում է… '+galBusy:'+ Ավելացնել նկար'}<input type="file" accept="image/*" multiple hidden data-galup="1"></label>`
    +`<div class="thumbs">`+ph.map((p,i)=>`<img loading="lazy" src="${esc(p.url)}" alt="" data-act="gv:${i}">`).join('')+'</div>';
 }
 async function galUp(fl){
