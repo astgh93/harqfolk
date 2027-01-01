@@ -137,7 +137,7 @@ const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke
 const ICO={att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),ord:svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),gal:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),fin:svg('<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/>'),set:svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')};
 const NAMES={chat:['','Զրուցարան'],mem:['','Հարքեցիներ'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],ord:['','Պատվերներ'],gal:['','Տեսադարան'],fin:['','Ֆինանսներ']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
-let S,tab='home',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',shopOpen=null,albums=null,album=null,galD=null,galAddF=false,galBusy=0,gvI=-1,F=null,finSec=null,rvId=0,trOpen=false,showAdd=false,copied=false,busy=false,found=[],memList=null;
+let S,tab='home',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',minfo=null,shopOpen=null,albums=null,album=null,galD=null,galAddF=false,galBusy=0,gvI=-1,F=null,finSec=null,rvId=0,trOpen=false,showAdd=false,copied=false,busy=false,found=[],memList=null;
 const files={},sizes={},form={},shown={},open={},pick={},audOpen={};
 const dmy=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
 const local=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Yerevan',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
@@ -152,7 +152,7 @@ async function call(action,data){
     const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action,initData:tg?.initData||'',...data})});
     const j=await r.json();
     if(!r.ok)throw new Error((j.error||j.message||'Սխալ')+(j.detail?' ['+j.detail+']':''));
-    if(j.found)found=j.found;else if(j.info)info=j.info;else if(j.members)memList=j.members;else if(j.albums)albums=j.albums;else if(j.gal)galD=j.gal;else if(j.fin)F=j.fin;else if(j.file)dlFile(j.file);else if(j.rcpt)showRv(j.rcpt);else if(j.chat||j.rooms){}else S=j;
+    if(j.found)found=j.found;else if(j.info)info=j.info;else if(j.members)memList=j.members;else if(j.albums)albums=j.albums;else if(j.minfo)minfo=j.minfo;else if(j.gal)galD=j.gal;else if(j.fin)F=j.fin;else if(j.file)dlFile(j.file);else if(j.rcpt)showRv(j.rcpt);else if(j.chat||j.rooms){}else S=j;
     return true;
   }catch(e){alert(e.message)}
   finally{busy=false;document.body.style.opacity=1;render()}
@@ -234,11 +234,11 @@ function staffAtt(){
     h+=cs.map(c=>{const open=info&&info.class_id===c.id;
       return `<div class="card"><b>${esc(group(c.group_id))} · ${clsTitle(c)}${c.cancelled?' ✕':''}</b>`
        +(adm()&&c.class_date>=S.today?btn(c.cancelled?'Վերականգնել պարապմունքը':'Չեղարկել պարապմունքը','cancel:'+c.id+':'+(c.cancelled?0:1),c.cancelled?'on':'red'):'')
-       +btn(`Ներկա - ${c.yes}`,'infoy:'+c.id,'tot'+(open&&isd==='y'?' on':''))+(open&&isd==='y'?presList('Ներկա',info.yes):'')
-       +btn(`Բացակա - ${c.no}`,'infon:'+c.id,'tot'+(open&&isd==='n'?' on':''))+(open&&isd==='n'?presList('Բացակա',info.no):'')+'</div>'}).join('');
+       +btn(`Ներկա - ${c.yes}`,'infoy:'+c.id,'tot'+(open&&isd==='y'?' on':''))+(open&&isd==='y'?presList('Ներկա',info.yes.map(x=>({n:x.n}))):'')
+       +btn(`Բացակա - ${c.no}`,'infon:'+c.id,'tot'+(open&&isd==='n'?' on':''))+(open&&isd==='n'?presList('Բացակա',info.no.map(x=>({n:x.n}))):'')+'</div>'}).join('');
   }else{
     const by=S.byGroup?.[m]||{},gl=Object.keys(by).map(Number).filter(g=>by[g].yes>0).sort((a,b)=>a-b);
-    h+=`<div class="card"><b>${mname(m)}</b>`+(gl.map(g=>`<div class="row"><span>${esc(group(g))}</span><span style="text-align:right">Ներկա ${by[g].yes} · Բացակա ${Math.max(0,(S.gCount?.[g]||0)-by[g].yes)}</span></div>`).join('')||'<span class="sub">—</span>')+'</div>';
+    h+=`<div class="card"><b>${mname(m)}</b>`+(gl.map(g=>{const o=minfo&&minfo.month===m&&minfo.group_id===g;return btn(`${esc(group(g))} — Ներկա ${by[g].yes} · Բացակա ${Math.max(0,(S.gCount?.[g]||0)-by[g].yes)}`,'mi:'+g,'tot'+(o?' on':''))+(o?presList('Ներկա',minfo.yes)+presList('Բացակա',minfo.no):'')}).join('')||'<span class="sub">—</span>')+'</div>';
   }
   return h;
 }
@@ -663,6 +663,7 @@ document.addEventListener('click',e=>{
   const i2=rest.indexOf(':'),x=i2<0?rest:rest.slice(0,i2),y=i2<0?'':rest.slice(i2+1),id=+x;
   if(chatAct(a,id,b))return;
   if(a==='tab'){tab=x;settings=false;day=null;cur=null;info=null;shopOpen=null;album=null;finSec=null;if(x==='chat')loadRooms();if(x==='mem')return call('members');if(x==='gal')return call('albums');if(x==='fin')return call('fin')}
+  else if(a==='mi'){if(minfo&&minfo.month===(attm||S.month)&&minfo.group_id===id)minfo=null;else return call('monthInfo',{month:attm||S.month,group_id:id})}
   else if(a==='shp')shopOpen=id||null;
   else if(a==='mc'&&false){}
   else if(a==='saveAbout')return call('saveAbout',{text:fval('about','')}).then(()=>{delete form.about;render()});
