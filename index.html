@@ -123,7 +123,7 @@ label.up{display:block;text-align:center;padding:14px;border-radius:14px;backgro
 .gvm{flex:1;min-height:0;display:flex;align-items:center}.gvm img{flex:1;min-width:0;max-height:100%;object-fit:contain}.gvm button{flex:0 0 40px;background:transparent;border:0;color:#fff;font-size:34px}
 #rvc{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}#rvc img{max-width:100%;max-height:100%}#rvc iframe{width:100%;height:100%;border:0;background:#fff}
 .fsec{display:flex;flex-direction:column;gap:6px;text-align:left;align-items:stretch}
-.cls small.cx{position:relative;color:#ff6a5e;font-weight:800}.cls small.cx::after{content:'✕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;line-height:1;color:#ff3b30;font-weight:900;text-shadow:0 0 3px #000}.ch-emo{display:none;flex-wrap:wrap;max-height:190px;overflow:auto;padding:6px;background:#f4f2e9;border-top:1px solid #cfe6d7}.ch-emo.on{display:flex}.ch-emo button{flex:0 0 12.5%;border:0;background:none;font-size:26px;min-height:42px;padding:0}.ch-in .ch-emo button{width:auto}#chemo{background:#12332e}</style></head><body>
+.cls small.cx{position:relative;color:#ff6a5e;font-weight:800}.cls small.cx::after{content:'✕';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;line-height:1;color:#ff3b30;font-weight:900;text-shadow:0 0 3px #000}.ch-emo{display:none;flex-wrap:wrap;max-height:190px;overflow:auto;padding:6px;background:#f4f2e9;border-top:1px solid #cfe6d7}.ch-emo.on{display:flex}.ch-emo button{flex:0 0 12.5%;border:0;background:none;font-size:26px;min-height:42px;padding:0}.ch-in .ch-emo button{width:auto}#chemo{background:#12332e}.rcb{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:32px!important;padding:3px 10px!important;font-size:13px!important}.row>span{min-width:0;overflow-wrap:anywhere}</style></head><body>
 <header><span id="title">Harqfolk</span><span id="swap"></span></header>
 <main id="main"></main><div id="chatui"></div><div id="viewer"><button data-act="vclose">✕</button><img alt="" data-act="vclose"></div><div id="gv"><div class="gvb"><span id="gvn"></span><span><button data-act="gvdl" aria-label="⬇">⬇</button><button id="gvdel" data-act="gvdel" aria-label="🗑">🗑</button><button data-act="gvx" aria-label="✕">✕</button></span></div><div class="gvm"><button data-act="gvp">‹</button><img id="gvimg" alt=""><button data-act="gvn">›</button></div></div><div id="rview"><div class="gvb"><button data-act="rvrej" class="red">Մերժել</button><button data-act="rvx" aria-label="✕">✕</button></div><div id="rvc"></div></div><div id="pop"></div><nav id="nav"></nav>
 <script>
@@ -222,7 +222,7 @@ function monthCard(m){
   return h+'</div>';
 }
 const amt=n=>String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ֏';
-const presList=(t,l)=>`<div class="card" style="background:#f4f2e9"><b>${t} (${l.length})</b>${l.length?l.map(x=>`<div class="row"><span>${esc(x.n)}</span>${x.r?btn('Կտրոն','rc:'+x.r,'nv'):''}</div>`).join(''):'<span class="sub">—</span>'}</div>`;
+const presList=(t,l)=>`<div class="card" style="background:#f4f2e9"><b>${t} (${l.length})</b>${l.length?l.map(x=>`<div class="row"><span>${esc(x.n)}</span>${x.r?btn('Կտրոն','rc:'+x.r,'rcb'):''}</div>`).join(''):'<span class="sub">—</span>'}</div>`;
 function staffAtt(){
   const m=attm||S.month,list=S.classes.filter(c=>monthOfClass(c)===m);
   let h=`<div class="card"><div class="row">${btn('‹','attm:-1','nv',m<=S.month)}<b style="text-align:center">${mname(m)}</b>${btn('›','attm:1','nv',m>=addM(S.month,2))}</div>`
@@ -357,7 +357,7 @@ function ordView(){
     return `<div class="card"><b>${esc(p.name||'—')}</b><span class="sub">Ընդամենը՝ ${os.length} · Մատակարարից պատվիրված՝ ${cnt(os,'ordered')+cnt(os,'delivered')} · Հանձնված՝ ${cnt(os,'delivered')}</span>`
      +sz.map(z=>{const l=os.filter(o=>(o.size||'')===z),k='os'+p.id+'_'+z,np=cnt(l,'pending');
        return btn(`${z?esc(z):'—'} · ${l.length} · պատվիրված ${cnt(l,'ordered')+cnt(l,'delivered')} · հանձնված ${cnt(l,'delivered')} ${shown[k]?'▴':'▾'}`,'show:'+k,'tot')
-        +(shown[k]?(np?btn(`Պատվիրել մատակարարից (${np})`,'ordall:'+p.id+':'+z,'on'):'')+l.map(o=>`<div class="row"><span>${esc(o.members?.full_name||'')}</span><span class="row">${o.receipt_id?btn('Կտրոն','rc:'+o.receipt_id,'nv'):''}${btn(ST[o.status]||ST.pending,'ordst:'+o.id+':'+(NX[o.status]||'ordered'),o.status==='delivered'?'on':'')}</span></div>`).join(''):'')}).join('')+'</div>'}).join('')||'<div class="card"><span class="sub">—</span></div>';
+        +(shown[k]?(np?btn(`Պատվիրել մատակարարից (${np})`,'ordall:'+p.id+':'+z,'on'):'')+l.map(o=>`<div class="row"><span>${esc(o.members?.full_name||'')}</span><span class="row">${o.receipt_id?btn('Կտրոն','rc:'+o.receipt_id,'rcb'):''}${btn(ST[o.status]||ST.pending,'ordst:'+o.id+':'+(NX[o.status]||'ordered'),o.status==='delivered'?'on':'')}</span></div>`).join(''):'')}).join('')+'</div>'}).join('')||'<div class="card"><span class="sub">—</span></div>';
 }
 
 /* ---------- Մասնակիցներ ---------- */
