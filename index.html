@@ -216,7 +216,7 @@ function monthCard(m){
   const st=ms(m),label=st?(st.present?'✓ Ներկա':'Բացակա'):'',o=open[m];
   let h=`<div class="card"><button data-act="mo:${m}" class="tot"><span>${mname(m)}</span><span>${label} ${o?'▴':'▾'}</span></button>`;
   if(o){
-    h+=`<b>${S.fee} ֏</b>`+bankBox()+(paid(m)?'':fileBox('m'+m,'Վճարման կտրոն'))
+    h+=`<b>${S.fee} ֏</b>`+bankBox()+(paid(m)?'':fileBox('m'+m,'Վճարման կտրոն'))+(memGroups(S.me).length>1?`<b>Ո՞ր խմբի պարապմունքներին եք մասնակցելու</b><div class="chips">${memGroups(S.me).map(g=>btn(esc(group(g)),'pgs:'+g,(pgs||ms(m)?.groups||[S.me.group_id]).includes(g)?'on':'')).join('')}</div>`:'')
      +`<div class="row">${btn('Ներկա','pay:'+m,st?.present?'on':'',ro()||(!paid(m)&&!files['m'+m]))}${btn('Բացակա','abs:'+m,'red '+(st&&!st.present?'on':''),ro())}</div>`;
   }
   return h+'</div>';
@@ -618,7 +618,7 @@ function popup(){
   const ow=(S.owed||[])[0];
   if(owedPop&&ow)return `<div class="card">${head('Վճարման ենթակա գումար','close:o')}<b>${esc(ow.title)} — ${ow.price} ֏</b>${S.owed.length>1?`<span class="sub">Ընդհանուր՝ ${S.owed.reduce((a,o)=>a+o.price,0)} ֏ · ${S.owed.length}</span>`:''}${bankBox(ow.bank)}${fileBox('ev'+ow.event_id,'Վճարման կտրոն')}${btn('Վճարել','payev:'+ow.event_id,'on',!files['ev'+ow.event_id])}</div>`;
   if(staff)return '';
-  const m=[0,1,2].map(i=>addM(S.month,i)).find(x=>!ms(x));
+  const m=[0,+S.today.slice(8,10)>=25?1:null].filter(i=>i!==null).map(i=>addM(S.month,i)).find(x=>!ms(x));
   if(monthPop&&m)return `<div class="card">${head(mname(m)+' · ներկայություն','close:m')}<b>${S.fee} ֏</b>${bankBox()}${fileBox('m'+m,'Վճարման կտրոն')}${memGroups(S.me).length>1?`<b>Ո՞ր խմբի պարապմունքներին եք մասնակցելու</b><div class="chips">${memGroups(S.me).map(g=>btn(esc(group(g)),'pgs:'+g,(pgs||[S.me.group_id]).includes(g)?'on':'')).join('')}</div>`:''}<div class="row">${btn('Ներկա','pay:'+m,'on',ro()||!files['m'+m])}${btn('Բացակա','abs:'+m,'red',ro())}</div></div>`;
   const next=S.classes.find(c=>isMine(c)&&!c.cancelled&&c.class_date>=S.today&&(new Date(c.class_date)-new Date(S.today))/864e5<=2&&mine(c.id)===undefined&&paid(monthOfClass(c)));
   if(dayPop&&next)return `<div class="card">${head(clsTitle(next),'close:d')}<div class="row">${btn('Ներկա','yes:'+next.id,'on',ro())}${btn('Բացակա','no:'+next.id,'red',ro())}</div></div>`;
@@ -757,7 +757,7 @@ document.addEventListener('click',e=>{
     return call('saveRule',{group_id:+form.rgroup,weekday:+form.rday,time:form.rtime}).then(()=>{clear('r');render()})}
   else if(a==='delRule')return confirm('Ջնջե՞լ')&&call('delRule',{rule_id:id});
   else if(a==='infoy'||a==='infon'){isd=a==='infoy'?'y':'n';return call('classInfo',{class_id:id})}
-  else if(a==='pgs'){const l=pgs||[S.me.group_id];pgs=l.includes(id)?l.filter(z=>z!==id):[...l,id]}
+  else if(a==='pgs'){const l=pgs||ms(S.month)?.groups||[S.me.group_id];pgs=l.includes(id)?l.filter(z=>z!==id):[...l,id]}
   else if(a==='delProd')return confirm('Հեռացնե՞լ ապրանքը')&&call('delProduct',{product_id:id});
   else if(a==='addProd'){
     if(!form.pname&&!form.pdescr&&!form.pprice&&!form.psizes&&!files.pimg)return alert('Լրացրեք առնվազն մեկ դաշտ');
