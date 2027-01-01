@@ -645,7 +645,7 @@ function popup(){
 }
 
 function homeView(){
-  const L=Object.entries(NAMES).filter(([k])=>k!=='fin'||staff);
+  const L=Object.entries(NAMES).filter(([k])=>k!=='fin'||S.me.role==='head');
   return `<div class="home-g" style="--rows:${Math.ceil(L.length/3)}">`+L.map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${v}</button>`).join('')+`</div>`;
 }
 function render(){
@@ -656,13 +656,13 @@ function render(){
     $('main').innerHTML=`<div class="card"><label>Անուն Ազգանուն<input data-form="name" value="${esc(form.name)}"></label><label>Հեռախոսահամար<input type="tel" data-form="phone" value="${esc(form.phone)}"></label><label>Սերունդ<select data-form="group"><option value=""></option>${S.groups.map(g=>`<option value="${g.id}" ${form.group==g.id?'selected':''}>${esc(g.name)}</option>`).join('')}</select></label>${btn('Գրանցվել','register','on')}</div>`;return}
   if(!S.me.approved){$('main').innerHTML=`<div class="card"><b>${esc(S.me.full_name)}</b><span>Սպասում է հաստատման</span>${btn('Թարմացնել','reload')}</div>`;return}
   if(S.me.role==='member'){staff=false;settings=false}else{if(!seeded){seeded=true;staff=true}$('swap').innerHTML=(staff?btn(ICO.set,'set'):'')+btn(staff?'Ղեկավար / թիմ':'Մասնակից','swap')}
-  if(tab==='fin'&&!staff)tab='home';
+  if(tab==='fin'&&S.me.role!=='head')tab='home';
   const home=tab==='home'&&!settings;document.body.classList.toggle('home',home);
   $('title').className=home?'':'in';
   $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'ՀԱՐՔ':NAMES[tab][1]);
   if(home){$('main').innerHTML=homeView();$('pop').innerHTML=popup();badge();return}
   $('main').innerHTML=settings?setView():(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView,chat:chatView,mem:memView,ord:ordView,gal:galView,fin:finView}[tab]();
-  $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='fin'||staff).map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span><i class="sr">${v}</i>`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
+  $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='fin'||S.me.role==='head').map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span><i class="sr">${v}</i>`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
   $('pop').innerHTML=popup();
   badge();
 }
