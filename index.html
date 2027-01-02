@@ -135,7 +135,9 @@ const MONTHS=['Հունվար','Փետրվար','Մարտ','Ապրիլ','Մայ�
 const WD=['Երկուշաբթի','Երեքշաբթի','Չորեքշաբթի','Հինգշաբթի','Ուրբաթ','Շաբաթ','Կիրակի'];
 const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICO={fb:svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),att:svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),ev:svg('<path d="M12 2.5l2.8 6.5 6.7.5-5.2 4.5 1.7 7-6-3.7-6 3.7 1.7-7L2.5 9.5l6.7-.5z"/>'),shop:svg('<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),chat:svg('<path d="M4 5h16v11H9l-5 4z"/>'),mem:svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>'),sum:svg('<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3"/>'),ord:svg('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'),gal:svg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),fin:svg('<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.4-1.2-2.5-1.2-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.4-2.6-1.2M12 6.5V8M12 16v1.5"/>'),set:svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>')};
-const NAMES={chat:['','Զրուցարան'],mem:['','Հարքեցիներ'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],ord:['','Պատվերներ'],gal:['','Տեսադարան'],fin:['','Ֆինանսներ'],fb:['','Հետադարձ կապ']},KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
+const NAMES={mem:['','Հարքեցիներ'],chat:['','Զրուցարան'],gal:['','Տեսադարան'],att:['','Պարապմունքներ'],ev:['','Միջոցառումներ'],shop:['','Ընտրանի'],ord:['','Պատվերներ'],fb:['','Հետադարձ կապ'],fin:['','Ֆինանսներ']};
+const KIND={month:'Անդամավճար',event:'Միջոցառում',order:'Խանութ'};
+const nmOf=(k,v)=>k==='ord'&&!staff?'Իմ պատվերները':v;
 const EMO='🥾 🏔 ⛺ 🌲 🌄 🚌 ✈️ 🚗 🏖 🎤 🎶 🎵 🎸 🥁 🎻 🎹 🎺 💃 🕺 👯 🎭 🎬 🎨 📸 🎉 🎊 🎈 🎂 🎁 🎄 🎆 🎇 ✨ 🏆 🥇 🏅 ⚽ 🏀 🏐 🎯 🎲 🍽 🍖 🍷 🥂 🍻 ☕ 🍰 🍕 🍇 🥘 🔥 ❤️ 💚 💛 💙 💜 🌹 🌸 🌻 🌞 ⭐ 🌙 ☀️ ❄️ ⛄ 🌧 🎓 📚 📢 📣 🔔 🎪 🏛 ⛪ 🕯 🇦🇲 🏠 🛍 👕 👗 🧢 👟 💼 📅 🕐 🤝 👏 🙌 💪 🧘 🏃 🚶 🛶 🚴 ⛷ 🏊 🎿 🐎 🦅 🐑 🌾 🍎 🍐 🍑 🥖 🧀 🍯 🍷'.split(' ');
 let S,tab='home',staff=false,seeded=false,settings=false,day=null,cur=null,evm=null,attm=null,sm=null,info=null,monthPop=true,owedPop=true,dayPop=true,welcomeOff=false,chatTab='chat',fbL=null,fbSent=false,minfo=null,shopOpen=null,albums=null,album=null,galD=null,galAddF=false,galBusy=0,gvI=-1,F=null,finSec=null,rvId=0,trOpen=null,showAdd=false,copied=false,busy=false,found=[],memList=null;
 const files={},sizes={},form={},shown={},open={},pick={},audOpen={};
@@ -655,7 +657,7 @@ function popup(){
 
 function homeView(){
   const L=Object.entries(NAMES).filter(([k])=>k!=='fin'||S.me.role==='head');
-  return `<div class="home-g" style="--rows:${Math.ceil(L.length/3)}">`+L.map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${v}</button>`).join('')+`</div>`;
+  return `<div class="home-g" style="--rows:${Math.ceil(L.length/3)}">`+L.map(([k,[i,v]],n)=>`<button class="tile t${n%4}" data-act="tab:${k}"><span class="ti">${ICO[k]}</span>${nmOf(k,v)}</button>`).join('')+`</div>`;
 }
 function render(){
   $('swap').innerHTML=$('nav').innerHTML=$('pop').innerHTML='';
@@ -668,10 +670,10 @@ function render(){
   if(tab==='fin'&&S.me.role!=='head')tab='home';
   const home=tab==='home'&&!settings;document.body.classList.toggle('home',home);
   $('title').className=home?'':'in';
-  $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'ՀԱՐՔ':NAMES[tab][1]);
+  $('title').innerHTML=(home?'':btn('‹','tab:home','hb'))+esc(settings?'Կարգավորումներ':home?'ՀԱՐՔ':nmOf(tab,NAMES[tab][1]));
   if(home){$('main').innerHTML=homeView();$('pop').innerHTML=popup();badge();return}
   $('main').innerHTML=settings?setView():(staff&&tab==='att'?staffExtra():'')+{att:attView,ev:evView,shop:shopView,chat:chatView,mem:memView,ord:ordView,fb:fbView,gal:galView,fin:finView}[tab]();
-  $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='fin'||S.me.role==='head').map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span><i class="sr">${v}</i>`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
+  $('nav').innerHTML=Object.entries(NAMES).filter(([k])=>k!=='fin'||S.me.role==='head').map(([k,[i,v]])=>btn(`<span>${ICO[k]}</span><i class="sr">${nmOf(k,v)}</i>`,'tab:'+k,!settings&&tab===k?'on':'')).join('');
   $('pop').innerHTML=popup();
   badge();
 }
